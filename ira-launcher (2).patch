@@ -1,0 +1,3270 @@
+diff --git a/app_pojavlauncher/build.gradle b/app_pojavlauncher/build.gradle
+index 0a4ebf6..4e5b7df 100644
+--- a/app_pojavlauncher/build.gradle
++++ b/app_pojavlauncher/build.gradle
+@@ -5,7 +5,7 @@ plugins {
+ static def getDate() { return new Date().format('yyyyMMdd') }
+ 
+ def getVersionName = {
+-    // Show clean "CS Launcher v2 Build 1.1.5" style version names.
++    // Show clean "Ira Launcher Build 1.1.5" style version names.
+     String semVer = "1.1.5"
+     
+     // Try to get a git tag for the full version
+@@ -101,8 +101,8 @@ android {
+             shrinkResources false
+             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+             signingConfig signingConfigs.customDebug
+-            resValue "string", "app_name", "CS LAUNCHER V2"
+-            resValue "string", "app_short_name", "CS LAUNCHER V2"
++            resValue "string", "app_name", "Ira Launcher"
++            resValue "string", "app_short_name", "Ira Launcher"
+             resValue 'string', 'application_package', 'com.craftstudio.cslauncher.debug'
+             resValue 'string', 'storageProviderAuthorities', 'com.craftstudio.cslauncher.scoped.gamefolder.debug'
+             resValue 'string', 'shareProviderAuthority', 'com.craftstudio.cslauncher.scoped.controlfolder.debug'
+@@ -127,8 +127,8 @@ android {
+             if (System.getenv("KEYSTORE_PATH") != null) {
+                 signingConfig signingConfigs.release
+             }
+-            resValue "string", "app_name", "CS LAUNCHER V2"
+-            resValue "string", "app_short_name", "CS LAUNCHER V2"
++            resValue "string", "app_name", "Ira Launcher"
++            resValue "string", "app_short_name", "Ira Launcher"
+             resValue 'string', 'storageProviderAuthorities', 'com.craftstudio.cslauncher.gamefolder'
+             resValue 'string', 'application_package', 'com.craftstudio.cslauncher'
+         }
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/PojavApplication.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/PojavApplication.java
+index 1cdc24a..7fae6e2 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/PojavApplication.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/PojavApplication.java
+@@ -56,7 +56,7 @@ public class PojavApplication extends Application {
+ 				// Write to file, since some devices may not able to show error
+ 				FileUtils.ensureParentDirectory(crashFile);
+ 				PrintStream crashStream = new PrintStream(crashFile);
+-				crashStream.append("CS Launcher crash report\n");
++				crashStream.append("Ira Launcher crash report\n");
+ 				crashStream.append(" - Time: ").append(DateFormat.getDateTimeInstance().format(new Date())).append("\n");
+ 				crashStream.append(" - Device: ").append(Build.PRODUCT).append(" ").append(Build.MODEL).append("\n");
+ 				crashStream.append(" - Android version: ").append(Build.VERSION.RELEASE).append("\n");
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java
+index 542b959..49d357d 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java
+@@ -114,7 +114,7 @@ import java.util.Map;
+ public final class Tools {
+     public  static final float BYTE_TO_MB = 1024 * 1024;
+     public static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+-    public static String APP_NAME = "CS Launcher";
++    public static String APP_NAME = "Ira Launcher";
+ 
+     public static final Gson GLOBAL_GSON = new GsonBuilder().setPrettyPrinting().create();
+ 
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/ModDetailFragment.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/ModDetailFragment.java
+index 0838e58..77e331b 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/ModDetailFragment.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/ModDetailFragment.java
+@@ -591,8 +591,8 @@ public class ModDetailFragment extends Fragment {
+                 if (isCompatible) anyCompatible = true;
+ 
+                 String displayName = (p.name != null && !p.name.isEmpty()) ? p.name : entry.getKey();
+-                String chipColor = isCompatible ? "#39FF14" : "#666666";
+-                String bgColor = isCompatible ? "#1A39FF14" : "#1A666666";
++                String chipColor = isCompatible ? "#FF5FA2" : "#666666";
++                String bgColor = isCompatible ? "#1AFF5FA2" : "#1A666666";
+                 String icon = isCompatible ? "🟢" : "⚪";
+                 addCompatibilityChip(icon + " " + displayName, chipColor, bgColor);
+             }
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/ModsSearchFragment.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/ModsSearchFragment.java
+index 91e66fe..1683fd9 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/ModsSearchFragment.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/ModsSearchFragment.java
+@@ -179,7 +179,7 @@ public class ModsSearchFragment extends Fragment {
+             tab.setTextSize(14);
+             tab.setPadding(24, 8, 24, 8);
+             tab.setGravity(android.view.Gravity.CENTER);
+-            tab.setTextColor(i == 0 ? Color.parseColor("#39FF14") : Color.parseColor("#9CA3AF"));
++            tab.setTextColor(i == 0 ? Color.parseColor("#FF5FA2") : Color.parseColor("#9CA3AF"));
+             tab.setTypeface(null, i == 0 ? Typeface.BOLD : Typeface.NORMAL);
+             tab.setTag(i);
+             tab.setOnClickListener(v -> mViewPager.setCurrentItem((int) v.getTag(), true));
+@@ -205,7 +205,7 @@ public class ModsSearchFragment extends Fragment {
+         for (int i = 0; i < mTabBar.getChildCount(); i++) {
+             TextView tab = (TextView) mTabBar.getChildAt(i);
+             if (i == position) {
+-                tab.setTextColor(Color.parseColor("#39FF14"));
++                tab.setTextColor(Color.parseColor("#FF5FA2"));
+                 tab.setTypeface(null, Typeface.BOLD);
+             } else {
+                 tab.setTextColor(Color.parseColor("#9CA3AF"));
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/modpack/ShareCodeHelper.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/modpack/ShareCodeHelper.java
+index e142858..c9c595b 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/modpack/ShareCodeHelper.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/modpack/ShareCodeHelper.java
+@@ -32,7 +32,7 @@ public class ShareCodeHelper {
+             throws IOException, ShareCodeException {
+ 
+         String filename = (modpackName != null ? sanitizeFilename(modpackName) : "modpack") + ".json";
+-        String description = "CS Launcher Modpack: " + (modpackName != null ? modpackName : "Untitled");
++        String description = "Ira Launcher Modpack: " + (modpackName != null ? modpackName : "Untitled");
+ 
+         // Build request body
+         JSONObject body;
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/prefs/CustomToggleView.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/prefs/CustomToggleView.java
+index ec48893..9b49362 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/prefs/CustomToggleView.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/prefs/CustomToggleView.java
+@@ -122,7 +122,7 @@ public class CustomToggleView extends View {
+         mTrackRect.set(0, 0, w, h);
+         float radius = h / 2f;
+ 
+-        // Transition from dark grey (#222222) to neon green (#39FF14)
++        // Transition from dark grey (#1D1730) to neon green (#FF5FA2)
+         int darkBg = 0xFF222222;
+         int activeBg = 0xFF39FF14;
+         int trackColor = blendColors(darkBg, activeBg, mAnimProgress);
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/prefs/screens/LauncherPreferenceFragment.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/prefs/screens/LauncherPreferenceFragment.java
+index 927005c..3901cbd 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/prefs/screens/LauncherPreferenceFragment.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/prefs/screens/LauncherPreferenceFragment.java
+@@ -450,7 +450,7 @@ public class LauncherPreferenceFragment extends Fragment {
+             }
+             if (statusText != null) {
+                 statusText.setText("\u2713 Settings Saved");
+-                statusText.setTextColor(Color.parseColor("#39FF14"));
++                statusText.setTextColor(Color.parseColor("#FF5FA2"));
+             }
+         }
+     }
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/scoped/FolderProvider.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/scoped/FolderProvider.java
+index 4d4edb1..baa5bb7 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/scoped/FolderProvider.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/scoped/FolderProvider.java
+@@ -82,8 +82,8 @@ public class FolderProvider extends DocumentsProvider {
+         final MatrixCursor result = new MatrixCursor(projection != null ? projection : DEFAULT_ROOT_PROJECTION);
+         final String applicationName = getContext().getString(R.string.app_short_name);
+ 
+-        // Show "CS Launcher v2 Build 1.1.5" — no debug/development branding
+-        String summary = "CS Launcher v2 Build " + BuildConfig.VERSION_NAME;
++        // Show "Ira Launcher Build 1.1.5" — no debug/development branding
++        String summary = "Ira Launcher Build " + BuildConfig.VERSION_NAME;
+ 
+         final MatrixCursor.RowBuilder row = result.newRow();
+         row.add(Root.COLUMN_ROOT_ID, getDocIdForFile(BASE_DIR));
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/theme/ThemeManager.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/theme/ThemeManager.java
+index 09ef835..831b2cc 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/theme/ThemeManager.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/theme/ThemeManager.java
+@@ -20,7 +20,7 @@ public class ThemeManager {
+     public  static final String KEY_GRADIENT = "enable_bg_gradient";
+ 
+     public static final Preset[] PRESETS = {
+-        new Preset("Default (CS Launcher)",  R.style.AppTheme,            R.style.AppTheme_Gradient),
++        new Preset("Default (Ira Launcher)",  R.style.AppTheme,            R.style.AppTheme_Gradient),
+         new Preset("Midnight Blue",     R.style.AppTheme_MidnightBlue, R.style.AppTheme_MidnightBlue_Gradient),
+         new Preset("Forest Green",      R.style.AppTheme_ForestGreen,  R.style.AppTheme_ForestGreen_Gradient),
+         new Preset("Crimson",           R.style.AppTheme_Crimson,      R.style.AppTheme_Crimson_Gradient),
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/yggdrasil/OfflineYggdrasilServer.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/yggdrasil/OfflineYggdrasilServer.java
+index 9fe4298..9ee3af2 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/yggdrasil/OfflineYggdrasilServer.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/yggdrasil/OfflineYggdrasilServer.java
+@@ -38,7 +38,7 @@ public class OfflineYggdrasilServer {
+     private volatile boolean running = false;
+ 
+     public OfflineYggdrasilServer() {
+-        this("CS Launcher", "drasl", "1.4");
++        this("Ira Launcher", "drasl", "1.4");
+     }
+ 
+     public OfflineYggdrasilServer(String serverName, String implName, String implVersion) {
+diff --git a/app_pojavlauncher/src/main/res/drawable/background_download_button_enabled.xml b/app_pojavlauncher/src/main/res/drawable/background_download_button_enabled.xml
+index 116c4b9..18bba27 100644
+--- a/app_pojavlauncher/src/main/res/drawable/background_download_button_enabled.xml
++++ b/app_pojavlauncher/src/main/res/drawable/background_download_button_enabled.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#121212" />
++    <solid android:color="#120E1F" />
+     <corners android:radius="@dimen/_8sdp" />
+     <stroke
+         android:width="2dp"
+diff --git a/app_pojavlauncher/src/main/res/drawable/background_line_selected.xml b/app_pojavlauncher/src/main/res/drawable/background_line_selected.xml
+index fa68f3e..70cca24 100644
+--- a/app_pojavlauncher/src/main/res/drawable/background_line_selected.xml
++++ b/app_pojavlauncher/src/main/res/drawable/background_line_selected.xml
+@@ -5,7 +5,7 @@
+             <corners android:radius="@dimen/_2sdp" />
+             <stroke
+                 android:width="@dimen/_2sdp"
+-                android:color="#39FF14"/>
++                android:color="#FF5FA2"/>
+         </shape>
+     </item>
+ </layer-list>
+\ No newline at end of file
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_active_glass_card.xml b/app_pojavlauncher/src/main/res/drawable/bg_active_glass_card.xml
+index 16581a4..50f0ebc 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_active_glass_card.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_active_glass_card.xml
+@@ -3,5 +3,5 @@
+     android:shape="rectangle">
+     <solid android:color="#2A1A1A1A"/>
+     <corners android:radius="16dp"/>
+-    <stroke android:width="2dp" android:color="#39FF14"/>
++    <stroke android:width="2dp" android:color="#FF5FA2"/>
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_bottom_bar.xml b/app_pojavlauncher/src/main/res/drawable/bg_bottom_bar.xml
+index 66dfa52..ea74437 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_bottom_bar.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_bottom_bar.xml
+@@ -3,7 +3,7 @@
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+     <!-- Semi-transparent for glass effect -->
+-    <solid android:color="#D9121212" />
++    <solid android:color="#D9120E1F" />
+     <!-- Subtle top border for depth -->
+     <stroke android:width="1dp" android:color="#26FFFFFF" />
+     <corners android:radius="16dp" />
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_btn_orange.xml b/app_pojavlauncher/src/main/res/drawable/bg_btn_orange.xml
+index 5a82818..55d62be 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_btn_orange.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_btn_orange.xml
+@@ -2,7 +2,7 @@
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+     <gradient
+-        android:startColor="#39FF14"
++        android:startColor="#FF5FA2"
+         android:endColor="#FFB347"
+         android:angle="0" />
+     <corners android:radius="8dp" />
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_btn_play_orange.xml b/app_pojavlauncher/src/main/res/drawable/bg_btn_play_orange.xml
+index 866480e..c9ec36f 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_btn_play_orange.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_btn_play_orange.xml
+@@ -2,7 +2,7 @@
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+     <gradient
+-        android:startColor="#39FF14"
++        android:startColor="#FF5FA2"
+         android:centerColor="#FFA020"
+         android:endColor="#FFB347"
+         android:angle="0" />
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_client_features_btn.xml b/app_pojavlauncher/src/main/res/drawable/bg_client_features_btn.xml
+index 78339c7..fbcd605 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_client_features_btn.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_client_features_btn.xml
+@@ -1,11 +1,11 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <ripple xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:color="#4D39FF14">
++    android:color="#4DFF5FA2">
+     <item>
+         <shape android:shape="rectangle">
+             <corners android:radius="12dp" />
+-            <stroke android:width="2dp" android:color="#39FF14" />
+-            <solid android:color="#0F39FF14" />
++            <stroke android:width="2dp" android:color="#FF5FA2" />
++            <solid android:color="#0FFF5FA2" />
+         </shape>
+     </item>
+ </ripple>
+\ No newline at end of file
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_client_features_btn_filled.xml b/app_pojavlauncher/src/main/res/drawable/bg_client_features_btn_filled.xml
+index 9eb7c7f..9afcc2b 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_client_features_btn_filled.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_client_features_btn_filled.xml
+@@ -4,7 +4,7 @@
+     <item>
+         <shape android:shape="rectangle">
+             <corners android:radius="12dp" />
+-            <solid android:color="#39FF14" />
++            <solid android:color="#FF5FA2" />
+         </shape>
+     </item>
+ </ripple>
+\ No newline at end of file
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_cursor_preview.xml b/app_pojavlauncher/src/main/res/drawable/bg_cursor_preview.xml
+index de748b3..852783d 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_cursor_preview.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_cursor_preview.xml
+@@ -11,7 +11,7 @@
+     <!-- Inner background -->
+     <item android:left="1dp" android:right="1dp" android:top="1dp" android:bottom="1dp">
+         <shape android:shape="rectangle">
+-            <solid android:color="#1E1E1E"/>
++            <solid android:color="#1D1730"/>
+             <corners android:radius="9dp"/>
+         </shape>
+     </item>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_dialog_fastclient.xml b/app_pojavlauncher/src/main/res/drawable/bg_dialog_fastclient.xml
+index 19d870a..d018da3 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_dialog_fastclient.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_dialog_fastclient.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#121212" />
+-    <stroke android:width="2dp" android:color="#39FF14" />
++    <solid android:color="#120E1F" />
++    <stroke android:width="2dp" android:color="#FF5FA2" />
+     <corners android:radius="16dp" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_download_card.xml b/app_pojavlauncher/src/main/res/drawable/bg_download_card.xml
+index 38e3576..f1d1647 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_download_card.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_download_card.xml
+@@ -5,5 +5,5 @@
+     <corners android:radius="14dp" />
+     <stroke
+         android:width="1.2dp"
+-        android:color="#4039FF14" />
++        android:color="#40FF5FA2" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_download_progress_bar.xml b/app_pojavlauncher/src/main/res/drawable/bg_download_progress_bar.xml
+index ef962e6..b9f5279 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_download_progress_bar.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_download_progress_bar.xml
+@@ -11,7 +11,7 @@
+             <shape>
+                 <corners android:radius="4dp" />
+                 <gradient
+-                    android:startColor="#39FF14"
++                    android:startColor="#FF5FA2"
+                     android:endColor="#00FF87"
+                     android:angle="0" />
+             </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fabric_accent_green.xml b/app_pojavlauncher/src/main/res/drawable/bg_fabric_accent_green.xml
+index 2803a3e..812509e 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fabric_accent_green.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fabric_accent_green.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#39FF14" />
++    <solid android:color="#FF5FA2" />
+     <corners android:radius="2dp" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fabric_bottom_bar.xml b/app_pojavlauncher/src/main/res/drawable/bg_fabric_bottom_bar.xml
+index a583a46..72b82e7 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fabric_bottom_bar.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fabric_bottom_bar.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#0D1410" />
++    <solid android:color="#140F24" />
+     <stroke
+         android:width="1dp"
+-        android:color="#1A39FF14" />
++        android:color="#1AFF5FA2" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fabric_circular_progress.xml b/app_pojavlauncher/src/main/res/drawable/bg_fabric_circular_progress.xml
+index 7f28db9..0b1baa8 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fabric_circular_progress.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fabric_circular_progress.xml
+@@ -11,7 +11,7 @@
+         android:shape="ring"
+         android:thickness="3dp"
+         android:useLevel="false">
+-        <solid android:color="#39FF14" />
++        <solid android:color="#FF5FA2" />
+         <size
+             android:width="120dp"
+             android:height="120dp" />
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fabric_info_card.xml b/app_pojavlauncher/src/main/res/drawable/bg_fabric_info_card.xml
+index b4b833c..de78ce6 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fabric_info_card.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fabric_info_card.xml
+@@ -5,5 +5,5 @@
+     <corners android:radius="16dp" />
+     <stroke
+         android:width="1dp"
+-        android:color="#2A39FF14" />
++        android:color="#2AFF5FA2" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fabric_logo_circle.xml b/app_pojavlauncher/src/main/res/drawable/bg_fabric_logo_circle.xml
+index d9d406e..3382c0b 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fabric_logo_circle.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fabric_logo_circle.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="oval">
+-    <solid android:color="#1A39FF14" />
++    <solid android:color="#1AFF5FA2" />
+     <stroke
+         android:width="1.5dp"
+-        android:color="#3339FF14" />
++        android:color="#33FF5FA2" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fabric_progress_horizontal.xml b/app_pojavlauncher/src/main/res/drawable/bg_fabric_progress_horizontal.xml
+index 7043233..279c796 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fabric_progress_horizontal.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fabric_progress_horizontal.xml
+@@ -10,7 +10,7 @@
+         <clip>
+             <shape android:shape="rectangle">
+                 <corners android:radius="3dp" />
+-                <solid android:color="#39FF14" />
++                <solid android:color="#FF5FA2" />
+             </shape>
+         </clip>
+     </item>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fabric_stable_badge.xml b/app_pojavlauncher/src/main/res/drawable/bg_fabric_stable_badge.xml
+index 1824cca..abfc5be 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fabric_stable_badge.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fabric_stable_badge.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#39FF14" />
++    <solid android:color="#FF5FA2" />
+     <corners android:radius="10dp" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fabric_success_circle.xml b/app_pojavlauncher/src/main/res/drawable/bg_fabric_success_circle.xml
+index b4571f8..a2f7f59 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fabric_success_circle.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fabric_success_circle.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="oval">
+-    <solid android:color="#39FF14" />
++    <solid android:color="#FF5FA2" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fabric_version_item.xml b/app_pojavlauncher/src/main/res/drawable/bg_fabric_version_item.xml
+index cbaf502..e28573b 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fabric_version_item.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fabric_version_item.xml
+@@ -4,14 +4,14 @@
+         <shape android:shape="rectangle">
+             <solid android:color="#2A2A2A" />
+             <corners android:radius="12dp" />
+-            <stroke android:width="1.5dp" android:color="#39FF14" />
++            <stroke android:width="1.5dp" android:color="#FF5FA2" />
+         </shape>
+     </item>
+     <item android:state_selected="true">
+         <shape android:shape="rectangle">
+             <solid android:color="#1A2E1A" />
+             <corners android:radius="12dp" />
+-            <stroke android:width="1.5dp" android:color="#39FF14" />
++            <stroke android:width="1.5dp" android:color="#FF5FA2" />
+         </shape>
+     </item>
+     <item>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fastclient_card.xml b/app_pojavlauncher/src/main/res/drawable/bg_fastclient_card.xml
+index d1a1f12..4ddc5a6 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fastclient_card.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fastclient_card.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#2C2C2C" />
++    <solid android:color="#2B2345" />
+     <corners android:radius="10dp" />
+ </shape>
+\ No newline at end of file
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_fastclient_card_ripple.xml b/app_pojavlauncher/src/main/res/drawable/bg_fastclient_card_ripple.xml
+index fc47ec9..b873f8a 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_fastclient_card_ripple.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_fastclient_card_ripple.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <ripple xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:color="#3339FF14">
++    android:color="#33FF5FA2">
+     <item android:id="@android:id/mask">
+         <shape android:shape="rectangle">
+             <solid android:color="#FFFFFF" />
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_folder_row.xml b/app_pojavlauncher/src/main/res/drawable/bg_folder_row.xml
+index 0e1867c..6d6d03e 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_folder_row.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_folder_row.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#1E1E1E" />
++    <solid android:color="#1D1730" />
+     <stroke android:width="1dp" android:color="#2A2A2A" />
+     <corners android:radius="8dp" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_gradient_amethyst.xml b/app_pojavlauncher/src/main/res/drawable/bg_gradient_amethyst.xml
+index 65f94ad..c877c78 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_gradient_amethyst.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_gradient_amethyst.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android">
+-    <solid android:color="#121212" />
++    <solid android:color="#120E1F" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_gradient_arctic.xml b/app_pojavlauncher/src/main/res/drawable/bg_gradient_arctic.xml
+index 65f94ad..c877c78 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_gradient_arctic.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_gradient_arctic.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android">
+-    <solid android:color="#121212" />
++    <solid android:color="#120E1F" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_gradient_crimson.xml b/app_pojavlauncher/src/main/res/drawable/bg_gradient_crimson.xml
+index 65f94ad..c877c78 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_gradient_crimson.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_gradient_crimson.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android">
+-    <solid android:color="#121212" />
++    <solid android:color="#120E1F" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_gradient_default.xml b/app_pojavlauncher/src/main/res/drawable/bg_gradient_default.xml
+index 65f94ad..c877c78 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_gradient_default.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_gradient_default.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android">
+-    <solid android:color="#121212" />
++    <solid android:color="#120E1F" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_gradient_forest_green.xml b/app_pojavlauncher/src/main/res/drawable/bg_gradient_forest_green.xml
+index 65f94ad..c877c78 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_gradient_forest_green.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_gradient_forest_green.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android">
+-    <solid android:color="#121212" />
++    <solid android:color="#120E1F" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_gradient_midnight_blue.xml b/app_pojavlauncher/src/main/res/drawable/bg_gradient_midnight_blue.xml
+index 65f94ad..c877c78 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_gradient_midnight_blue.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_gradient_midnight_blue.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android">
+-    <solid android:color="#121212" />
++    <solid android:color="#120E1F" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_header_bar.xml b/app_pojavlauncher/src/main/res/drawable/bg_header_bar.xml
+index a3f0fc2..ec3abc4 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_header_bar.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_header_bar.xml
+@@ -2,5 +2,5 @@
+ <!-- bg_header_bar.xml — solid very-dark bg for the top header bar -->
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#121212" />
++    <solid android:color="#120E1F" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_install_button_primary.xml b/app_pojavlauncher/src/main/res/drawable/bg_install_button_primary.xml
+index 3c5db77..6075447 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_install_button_primary.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_install_button_primary.xml
+@@ -8,7 +8,7 @@
+     </item>
+     <item>
+         <shape>
+-            <solid android:color="#39FF14"/>
++            <solid android:color="#FF5FA2"/>
+             <corners android:radius="12dp"/>
+         </shape>
+     </item>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_install_card.xml b/app_pojavlauncher/src/main/res/drawable/bg_install_card.xml
+index ebf9b2f..0b45872 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_install_card.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_install_card.xml
+@@ -5,5 +5,5 @@
+     <corners android:radius="14dp" />
+     <stroke
+         android:width="1dp"
+-        android:color="#2A39FF14" />
++        android:color="#2AFF5FA2" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_install_screen_gradient.xml b/app_pojavlauncher/src/main/res/drawable/bg_install_screen_gradient.xml
+index 220a951..a57f11a 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_install_screen_gradient.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_install_screen_gradient.xml
+@@ -4,6 +4,6 @@
+     <gradient
+         android:angle="135"
+         android:startColor="#0D0D0D"
+-        android:centerColor="#121212"
++        android:centerColor="#120E1F"
+         android:endColor="#1A1A1A" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_neon_overlay.xml b/app_pojavlauncher/src/main/res/drawable/bg_neon_overlay.xml
+index 41f2fd7..97e5ffb 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_neon_overlay.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_neon_overlay.xml
+@@ -1,9 +1,9 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#0A39FF14" />
++    <solid android:color="#0AFF5FA2" />
+     <corners android:radius="14dp" />
+     <stroke
+         android:width="1dp"
+-        android:color="#4039FF14" />
++        android:color="#40FF5FA2" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_play_button_green.xml b/app_pojavlauncher/src/main/res/drawable/bg_play_button_green.xml
+index b4571f8..a2f7f59 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_play_button_green.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_play_button_green.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="oval">
+-    <solid android:color="#39FF14" />
++    <solid android:color="#FF5FA2" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_player_head.xml b/app_pojavlauncher/src/main/res/drawable/bg_player_head.xml
+index 32c5ce1..aa78d0c 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_player_head.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_player_head.xml
+@@ -2,6 +2,6 @@
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+     <solid android:color="#2A2A2A" />
+-    <stroke android:width="1.5dp" android:color="#39FF14" />
++    <stroke android:width="1.5dp" android:color="#FF5FA2" />
+     <corners android:radius="10dp" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_profile_card.xml b/app_pojavlauncher/src/main/res/drawable/bg_profile_card.xml
+index 39da73a..e6cfc8a 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_profile_card.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_profile_card.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#121212" />
++    <solid android:color="#120E1F" />
+     <corners android:radius="16dp" />
+     <stroke android:width="1dp" android:color="#2A2A2A" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_section_card.xml b/app_pojavlauncher/src/main/res/drawable/bg_section_card.xml
+index ae0339f..0c597e1 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_section_card.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_section_card.xml
+@@ -3,7 +3,7 @@
+     android:shape="rectangle">
+     <corners android:radius="14dp"/>
+     <gradient
+-        android:startColor="#121212"
++        android:startColor="#120E1F"
+         android:endColor="#0D0D0D"
+         android:angle="135"/>
+     <stroke android:width="1dp" android:color="#1F1F1F"/>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_selected_version_badge.xml b/app_pojavlauncher/src/main/res/drawable/bg_selected_version_badge.xml
+index 6012d5b..8dc81af 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_selected_version_badge.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_selected_version_badge.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android">
+-    <solid android:color="#39FF14"/>
++    <solid android:color="#FF5FA2"/>
+     <corners android:radius="16dp"/>
+ </shape>
+\ No newline at end of file
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_stable_pill.xml b/app_pojavlauncher/src/main/res/drawable/bg_stable_pill.xml
+index 86ac47d..f76f4fd 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_stable_pill.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_stable_pill.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#2039FF14"/>
++    <solid android:color="#20FF5FA2"/>
+     <corners android:radius="8dp"/>
+-    <stroke android:width="1dp" android:color="#39FF14"/>
++    <stroke android:width="1dp" android:color="#FF5FA2"/>
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_unsaved_changes.xml b/app_pojavlauncher/src/main/res/drawable/bg_unsaved_changes.xml
+index 867b26f..d5acdb2 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_unsaved_changes.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_unsaved_changes.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#E6121212" />
++    <solid android:color="#E6120E1F" />
+     <corners android:radius="24dp" />
+     <stroke
+         android:width="1.5dp"
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_version_badge.xml b/app_pojavlauncher/src/main/res/drawable/bg_version_badge.xml
+index dc86d97..1717c26 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_version_badge.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_version_badge.xml
+@@ -1,9 +1,9 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#1A39FF14" />
++    <solid android:color="#1AFF5FA2" />
+     <corners android:radius="4dp" />
+     <stroke
+         android:width="1dp"
+-        android:color="#39FF14" />
++        android:color="#FF5FA2" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_version_list_item.xml b/app_pojavlauncher/src/main/res/drawable/bg_version_list_item.xml
+index dc1f455..3f80b04 100644
+--- a/app_pojavlauncher/src/main/res/drawable/bg_version_list_item.xml
++++ b/app_pojavlauncher/src/main/res/drawable/bg_version_list_item.xml
+@@ -4,7 +4,7 @@
+         <shape>
+             <solid android:color="#2A2A2A"/>
+             <corners android:radius="12dp"/>
+-            <stroke android:width="1dp" android:color="#39FF14"/>
++            <stroke android:width="1dp" android:color="#FF5FA2"/>
+         </shape>
+     </item>
+     <item>
+diff --git a/app_pojavlauncher/src/main/res/drawable/control_button.xml b/app_pojavlauncher/src/main/res/drawable/control_button.xml
+index a8d7b92..e5d12d4 100644
+--- a/app_pojavlauncher/src/main/res/drawable/control_button.xml
++++ b/app_pojavlauncher/src/main/res/drawable/control_button.xml
+@@ -2,13 +2,13 @@
+ <selector xmlns:android="http://schemas.android.com/apk/res/android">
+     <item android:state_pressed="true">
+         <shape android:shape="rectangle">
+-            <solid android:color="#39FF14" />
++            <solid android:color="#FF5FA2" />
+             <corners android:radius="8dp" />
+         </shape>
+     </item>
+     <item>
+         <shape android:shape="rectangle">
+-            <solid android:color="#1E1E1E" />
++            <solid android:color="#1D1730" />
+             <corners android:radius="8dp" />
+         </shape>
+     </item>
+diff --git a/app_pojavlauncher/src/main/res/drawable/ic_chevron_left.xml b/app_pojavlauncher/src/main/res/drawable/ic_chevron_left.xml
+index d2b94ba..4c45b95 100644
+--- a/app_pojavlauncher/src/main/res/drawable/ic_chevron_left.xml
++++ b/app_pojavlauncher/src/main/res/drawable/ic_chevron_left.xml
+@@ -5,6 +5,6 @@
+     android:viewportWidth="24"
+     android:viewportHeight="24">
+     <path
+-        android:fillColor="#39FF14"
++        android:fillColor="#FF5FA2"
+         android:pathData="M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12z" />
+ </vector>
+diff --git a/app_pojavlauncher/src/main/res/drawable/ic_download.xml b/app_pojavlauncher/src/main/res/drawable/ic_download.xml
+index baac812..e7ec79f 100644
+--- a/app_pojavlauncher/src/main/res/drawable/ic_download.xml
++++ b/app_pojavlauncher/src/main/res/drawable/ic_download.xml
+@@ -5,6 +5,6 @@
+     android:viewportWidth="24"
+     android:viewportHeight="24">
+     <path
+-        android:fillColor="#39FF14"
++        android:fillColor="#FF5FA2"
+         android:pathData="M5,20h14v-2H5v2zM19,9h-4V3H9v6H5l7,7L19,9z"/>
+ </vector>
+diff --git a/app_pojavlauncher/src/main/res/drawable/ic_optix_logo.xml b/app_pojavlauncher/src/main/res/drawable/ic_optix_logo.xml
+index b985a7f..148d18c 100644
+--- a/app_pojavlauncher/src/main/res/drawable/ic_optix_logo.xml
++++ b/app_pojavlauncher/src/main/res/drawable/ic_optix_logo.xml
+@@ -4,9 +4,9 @@
+     android:viewportWidth="24"
+     android:viewportHeight="24">
+     <path
+-        android:fillColor="#39FF14"
++        android:fillColor="#FF5FA2"
+         android:pathData="M12,2L2,7v6c0,5.52 4.48,10 10,10s10,-4.48 10,-10L22,7L12,2zM12,20.93c-4.42,0 -8,-3.58 -8,-8L4,8.5l8,-4 8,4v4.43c0,4.42 -3.58,8 -8,8z" />
+     <path
+-        android:fillColor="#39FF14"
++        android:fillColor="#FF5FA2"
+         android:pathData="M12,7.5L8.5,12h2.5v4.5h2V12h2.5L12,7.5z" />
+ </vector>
+diff --git a/app_pojavlauncher/src/main/res/drawable/ic_play_arrow.xml b/app_pojavlauncher/src/main/res/drawable/ic_play_arrow.xml
+index 98704af..49d1d6d 100644
+--- a/app_pojavlauncher/src/main/res/drawable/ic_play_arrow.xml
++++ b/app_pojavlauncher/src/main/res/drawable/ic_play_arrow.xml
+@@ -5,6 +5,6 @@
+     android:viewportWidth="24"
+     android:viewportHeight="24">
+     <path
+-        android:fillColor="#121212"
++        android:fillColor="#120E1F"
+         android:pathData="M8,5v14l11,-7z" />
+ </vector>
+diff --git a/app_pojavlauncher/src/main/res/drawable/ira_icon_fg.xml b/app_pojavlauncher/src/main/res/drawable/ira_icon_fg.xml
+new file mode 100644
+index 0000000..e4d9c17
+--- /dev/null
++++ b/app_pojavlauncher/src/main/res/drawable/ira_icon_fg.xml
+@@ -0,0 +1,3 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
++    <path android:fillColor="#FF5FA2" android:pathData="M36,34h10v40h-10z M54,34h10v30h14v10h-24z"/>
++</vector>
+diff --git a/app_pojavlauncher/src/main/res/drawable/play_button_green.xml b/app_pojavlauncher/src/main/res/drawable/play_button_green.xml
+index 5db04b4..996cf5c 100644
+--- a/app_pojavlauncher/src/main/res/drawable/play_button_green.xml
++++ b/app_pojavlauncher/src/main/res/drawable/play_button_green.xml
+@@ -3,7 +3,7 @@
+     android:color="#22FF14">
+     <item>
+         <shape android:shape="rectangle">
+-            <solid android:color="#39FF14" />
++            <solid android:color="#FF5FA2" />
+             <corners android:radius="12dp" />
+         </shape>
+     </item>
+diff --git a/app_pojavlauncher/src/main/res/drawable/search_bar_bg.xml b/app_pojavlauncher/src/main/res/drawable/search_bar_bg.xml
+index a7d263e..9339a20 100644
+--- a/app_pojavlauncher/src/main/res/drawable/search_bar_bg.xml
++++ b/app_pojavlauncher/src/main/res/drawable/search_bar_bg.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <shape xmlns:android="http://schemas.android.com/apk/res/android"
+     android:shape="rectangle">
+-    <solid android:color="#1E1E1E" />
+-    <stroke android:width="1dp" android:color="#39FF14" />
++    <solid android:color="#1D1730" />
++    <stroke android:width="1dp" android:color="#FF5FA2" />
+     <corners android:radius="8dp" />
+ </shape>
+diff --git a/app_pojavlauncher/src/main/res/layout/dialog_client_features.xml b/app_pojavlauncher/src/main/res/layout/dialog_client_features.xml
+index 67fdabd..3517149 100644
+--- a/app_pojavlauncher/src/main/res/layout/dialog_client_features.xml
++++ b/app_pojavlauncher/src/main/res/layout/dialog_client_features.xml
+@@ -4,7 +4,7 @@
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     app:cardCornerRadius="24dp"
+-    app:cardBackgroundColor="#121212"
++    app:cardBackgroundColor="#120E1F"
+     app:cardElevation="0dp"
+     android:layout_margin="12dp">
+ 
+@@ -36,7 +36,7 @@
+                 android:layout_height="wrap_content"
+                 android:layout_weight="1"
+                 android:text="✦ Client Features"
+-                android:textColor="#39FF14"
++                android:textColor="#FF5FA2"
+                 android:textSize="20sp"
+                 android:textStyle="bold"
+                 android:letterSpacing="0.02" />
+@@ -83,7 +83,7 @@
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:text="OPTIX CLIENT ACTIVE"
+-                            android:textColor="#39FF14"
++                            android:textColor="#FF5FA2"
+                             android:textSize="14sp"
+                             android:textStyle="bold"
+                             android:letterSpacing="0.05" />
+@@ -174,7 +174,7 @@
+                         android:layout_gravity="center"
+                         android:src="@drawable/ic_check"
+                         android:scaleType="fitCenter"
+-                        app:tint="#39FF14"
++                        app:tint="#FF5FA2"
+                         android:visibility="gone" />
+                 </FrameLayout>
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/dialog_fastclient_version.xml b/app_pojavlauncher/src/main/res/layout/dialog_fastclient_version.xml
+index 0e01d98..00403de 100644
+--- a/app_pojavlauncher/src/main/res/layout/dialog_fastclient_version.xml
++++ b/app_pojavlauncher/src/main/res/layout/dialog_fastclient_version.xml
+@@ -12,7 +12,7 @@
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:text="🚀  Select FastClient Version"
+-        android:textColor="#39FF14"
++        android:textColor="#FF5FA2"
+         android:textSize="@dimen/_14ssp"
+         android:textStyle="bold"
+         android:layout_marginBottom="@dimen/_16sdp" />
+@@ -37,7 +37,7 @@
+             android:textColor="#FFFFFF"
+             android:textSize="@dimen/_12ssp"
+             android:checked="true"
+-            android:buttonTint="#39FF14"
++            android:buttonTint="#FF5FA2"
+             android:paddingStart="@dimen/_10sdp"
+             android:background="@drawable/bg_version_item_selected"
+             android:layout_marginBottom="6dp" />
+@@ -49,7 +49,7 @@
+             android:text="FastClient  v1.6.1"
+             android:textColor="#CCCCCC"
+             android:textSize="@dimen/_12ssp"
+-            android:buttonTint="#39FF14"
++            android:buttonTint="#FF5FA2"
+             android:paddingStart="@dimen/_10sdp"
+             android:background="@drawable/bg_version_item_normal"
+             android:layout_marginBottom="6dp" />
+@@ -61,7 +61,7 @@
+             android:text="FastClient  v1.6.0"
+             android:textColor="#CCCCCC"
+             android:textSize="@dimen/_12ssp"
+-            android:buttonTint="#39FF14"
++            android:buttonTint="#FF5FA2"
+             android:paddingStart="@dimen/_10sdp"
+             android:background="@drawable/bg_version_item_normal"
+             android:layout_marginBottom="6dp" />
+@@ -73,7 +73,7 @@
+             android:text="FastClient  v1.5.9"
+             android:textColor="#CCCCCC"
+             android:textSize="@dimen/_12ssp"
+-            android:buttonTint="#39FF14"
++            android:buttonTint="#FF5FA2"
+             android:paddingStart="@dimen/_10sdp"
+             android:background="@drawable/bg_version_item_normal" />
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_client_features.xml b/app_pojavlauncher/src/main/res/layout/fragment_client_features.xml
+index b131e9d..a83bfe2 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_client_features.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_client_features.xml
+@@ -4,7 +4,7 @@
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
+     android:orientation="vertical"
+-    android:background="#121212"
++    android:background="#120E1F"
+     android:clickable="true"
+     android:focusable="true">
+ 
+@@ -170,7 +170,7 @@
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="wrap_content"
+                                 android:text="✓ FPS Boost"
+-                                android:textColor="#39FF14"
++                                android:textColor="#FF5FA2"
+                                 android:textSize="13sp"
+                                 android:textStyle="bold" />
+                             <TextView
+@@ -196,7 +196,7 @@
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="wrap_content"
+                                 android:text="✓ Better Rendering"
+-                                android:textColor="#39FF14"
++                                android:textColor="#FF5FA2"
+                                 android:textSize="13sp"
+                                 android:textStyle="bold" />
+                             <TextView
+@@ -222,7 +222,7 @@
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="wrap_content"
+                                 android:text="✓ Optimized Settings"
+-                                android:textColor="#39FF14"
++                                android:textColor="#FF5FA2"
+                                 android:textSize="13sp"
+                                 android:textStyle="bold" />
+                             <TextView
+@@ -248,7 +248,7 @@
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="wrap_content"
+                                 android:text="✓ Client Features"
+-                                android:textColor="#39FF14"
++                                android:textColor="#FF5FA2"
+                                 android:textSize="13sp"
+                                 android:textStyle="bold" />
+                             <TextView
+@@ -319,7 +319,7 @@
+                             android:layout_gravity="center"
+                             android:src="@drawable/ic_check"
+                             android:scaleType="fitCenter"
+-                            app:tint="#39FF14"
++                            app:tint="#FF5FA2"
+                             android:visibility="gone" />
+                     </FrameLayout>
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_cursor_customization.xml b/app_pojavlauncher/src/main/res/layout/fragment_cursor_customization.xml
+index e34e5c3..a3d3e17 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_cursor_customization.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_cursor_customization.xml
+@@ -25,7 +25,7 @@
+             android:background="@drawable/bg_icon_button_round"
+             android:src="@drawable/ic_arrow_back_white"
+             android:padding="10dp"
+-            app:tint="#39FF14"
++            app:tint="#FF5FA2"
+             app:layout_constraintBottom_toBottomOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toTopOf="parent" />
+@@ -111,7 +111,7 @@
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:text="DEFAULT"
+-                        android:textColor="#39FF14"
++                        android:textColor="#FF5FA2"
+                         android:textSize="9sp"
+                         android:textStyle="bold"
+                         android:background="@drawable/bg_size_chip"
+@@ -234,7 +234,7 @@
+                             android:layout_width="28dp"
+                             android:layout_height="28dp"
+                             android:src="@drawable/ic_upload"
+-                            app:tint="#39FF14"
++                            app:tint="#FF5FA2"
+                             android:layout_marginBottom="6dp"/>
+ 
+                         <TextView
+@@ -282,7 +282,7 @@
+                             android:layout_height="wrap_content"
+                             android:layout_weight="1"
+                             android:text="CURSOR SCALE"
+-                            android:textColor="#39FF14"
++                            android:textColor="#FF5FA2"
+                             android:textSize="10.5sp"
+                             android:textStyle="bold"
+                             android:letterSpacing="0.05"/>
+@@ -304,8 +304,8 @@
+                         android:layout_marginVertical="6dp"
+                         android:max="300"
+                         android:progress="100"
+-                        android:progressTint="#39FF14"
+-                        android:thumbTint="#39FF14"
++                        android:progressTint="#FF5FA2"
++                        android:thumbTint="#FF5FA2"
+                         android:progressBackgroundTint="#2C2C2E"/>
+ 
+                     <!-- Hotspot X -->
+@@ -322,7 +322,7 @@
+                             android:layout_height="wrap_content"
+                             android:layout_weight="1"
+                             android:text="HOTSPOT X"
+-                            android:textColor="#39FF14"
++                            android:textColor="#FF5FA2"
+                             android:textSize="10.5sp"
+                             android:textStyle="bold"
+                             android:letterSpacing="0.05"/>
+@@ -344,8 +344,8 @@
+                         android:layout_marginVertical="6dp"
+                         android:max="128"
+                         android:progress="0"
+-                        android:progressTint="#39FF14"
+-                        android:thumbTint="#39FF14"
++                        android:progressTint="#FF5FA2"
++                        android:thumbTint="#FF5FA2"
+                         android:progressBackgroundTint="#2C2C2E"/>
+ 
+                     <!-- Hotspot Y -->
+@@ -362,7 +362,7 @@
+                             android:layout_height="wrap_content"
+                             android:layout_weight="1"
+                             android:text="HOTSPOT Y"
+-                            android:textColor="#39FF14"
++                            android:textColor="#FF5FA2"
+                             android:textSize="10.5sp"
+                             android:textStyle="bold"
+                             android:letterSpacing="0.05"/>
+@@ -384,8 +384,8 @@
+                         android:layout_marginVertical="6dp"
+                         android:max="128"
+                         android:progress="0"
+-                        android:progressTint="#39FF14"
+-                        android:thumbTint="#39FF14"
++                        android:progressTint="#FF5FA2"
++                        android:thumbTint="#FF5FA2"
+                         android:progressBackgroundTint="#2C2C2E"/>
+ 
+                 </LinearLayout>
+@@ -424,7 +424,7 @@
+                             android:layout_height="wrap_content"
+                             android:layout_weight="1"
+                             android:text="GLOW INTENSITY"
+-                            android:textColor="#39FF14"
++                            android:textColor="#FF5FA2"
+                             android:textSize="10.5sp"
+                             android:textStyle="bold"
+                             android:letterSpacing="0.05"/>
+@@ -446,8 +446,8 @@
+                         android:layout_marginVertical="6dp"
+                         android:max="60"
+                         android:progress="0"
+-                        android:progressTint="#39FF14"
+-                        android:thumbTint="#39FF14"
++                        android:progressTint="#FF5FA2"
++                        android:thumbTint="#FF5FA2"
+                         android:progressBackgroundTint="#2C2C2E"/>
+ 
+                     <!-- Glow Opacity / Cursor Opacity -->
+@@ -464,7 +464,7 @@
+                             android:layout_height="wrap_content"
+                             android:layout_weight="1"
+                             android:text="CURSOR OPACITY"
+-                            android:textColor="#39FF14"
++                            android:textColor="#FF5FA2"
+                             android:textSize="10.5sp"
+                             android:textStyle="bold"
+                             android:letterSpacing="0.05"/>
+@@ -486,8 +486,8 @@
+                         android:layout_marginVertical="6dp"
+                         android:max="100"
+                         android:progress="100"
+-                        android:progressTint="#39FF14"
+-                        android:thumbTint="#39FF14"
++                        android:progressTint="#FF5FA2"
++                        android:thumbTint="#FF5FA2"
+                         android:progressBackgroundTint="#2C2C2E"/>
+ 
+                     <!-- GLOW COLOR SELECTION -->
+@@ -638,7 +638,7 @@
+                             android:layout_width="24dp"
+                             android:layout_height="24dp"
+                             android:src="@drawable/ic_upload"
+-                            app:tint="#39FF14"
++                            app:tint="#FF5FA2"
+                             android:layout_marginBottom="4dp"/>
+ 
+                         <TextView
+@@ -677,7 +677,7 @@
+                             android:layout_marginStart="6dp"
+                             android:background="@drawable/background_card_neon"
+                             android:text="EXPORT FILE"
+-                            android:textColor="#39FF14"
++                            android:textColor="#FF5FA2"
+                             android:textSize="11sp"
+                             android:textStyle="bold"
+                             android:stateListAnimator="@null"/>
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_custom_settings.xml b/app_pojavlauncher/src/main/res/layout/fragment_custom_settings.xml
+index 53a2a5c..b6f3923 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_custom_settings.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_custom_settings.xml
+@@ -18,7 +18,7 @@
+             android:gravity="center_vertical"
+             android:paddingLeft="8dp"
+             android:paddingRight="16dp"
+-            android:background="#121212"
++            android:background="#120E1F"
+             android:elevation="4dp">
+ 
+             <LinearLayout
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_download_list.xml b/app_pojavlauncher/src/main/res/layout/fragment_download_list.xml
+index 6998800..72998ac 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_download_list.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_download_list.xml
+@@ -18,7 +18,7 @@
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:indeterminate="true"
+-        android:progressTint="#39FF14"
++        android:progressTint="#FF5FA2"
+         android:visibility="gone" />
+ 
+     <TextView
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_fabric_install.xml b/app_pojavlauncher/src/main/res/layout/fragment_fabric_install.xml
+index 96269b4..2be85e9 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_fabric_install.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_fabric_install.xml
+@@ -299,7 +299,7 @@
+         android:id="@+id/fabric_install_overlay"
+         android:layout_width="match_parent"
+         android:layout_height="match_parent"
+-        android:background="#CC121212"
++        android:background="#CC120E1F"
+         android:visibility="gone"
+         android:clickable="true"
+         android:focusable="true"
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_fastclient_loading.xml b/app_pojavlauncher/src/main/res/layout/fragment_fastclient_loading.xml
+index c6348a2..2ab255b 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_fastclient_loading.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_fastclient_loading.xml
+@@ -43,7 +43,7 @@
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:text="v1.6.2"
+-            android:textColor="#39FF14"
++            android:textColor="#FF5FA2"
+             android:textSize="@dimen/_12ssp"
+             android:textStyle="bold"
+             android:layout_marginBottom="@dimen/_28sdp" />
+@@ -61,7 +61,7 @@
+                 android:layout_height="match_parent"
+                 android:max="100"
+                 android:progress="0"
+-                android:progressTint="#39FF14"
++                android:progressTint="#FF5FA2"
+                 android:progressBackgroundTint="#1A1A1A" />
+ 
+         </FrameLayout>
+@@ -86,7 +86,7 @@
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:text="0%"
+-                android:textColor="#39FF14"
++                android:textColor="#FF5FA2"
+                 android:textSize="@dimen/_11ssp"
+                 android:textStyle="bold" />
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_home_fastclient.xml b/app_pojavlauncher/src/main/res/layout/fragment_home_fastclient.xml
+index 5295423..5d605ac 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_home_fastclient.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_home_fastclient.xml
+@@ -127,7 +127,7 @@
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"
+                     android:text="⚙  Profile Setting"
+-                    android:textColor="#39FF14"
++                    android:textColor="#FF5FA2"
+                     android:textSize="@dimen/_10ssp"
+                     android:textStyle="bold"
+                     android:layout_marginTop="6dp"
+@@ -214,7 +214,7 @@
+                 android:layout_width="@dimen/_18sdp"
+                 android:layout_height="@dimen/_18sdp"
+                 android:src="@drawable/ic_folder"
+-                android:tint="#39FF14"
++                android:tint="#FF5FA2"
+                 android:layout_marginEnd="@dimen/_10sdp"
+                 android:contentDescription="Select profile" />
+ 
+@@ -286,7 +286,7 @@
+                 android:layout_width="@dimen/_20sdp"
+                 android:layout_height="@dimen/_20sdp"
+                 android:src="@drawable/ic_menu_settings"
+-                android:tint="#39FF14"
++                android:tint="#FF5FA2"
+                 android:layout_marginEnd="@dimen/_8sdp"
+                 android:contentDescription="Servers icon" />
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_local_login.xml b/app_pojavlauncher/src/main/res/layout/fragment_local_login.xml
+index 1b8b1b9..7f2d1e8 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_local_login.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_local_login.xml
+@@ -43,7 +43,7 @@
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:text="Offline Account"
+-            android:textColor="#39FF14"
++            android:textColor="#FF5FA2"
+             android:textSize="22sp"
+             android:textStyle="bold"
+             android:layout_marginTop="16dp" />
+@@ -72,7 +72,7 @@
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:text="USERNAME"
+-            android:textColor="#00FF88"
++            android:textColor="#FF8CC0"
+             android:textSize="12sp"
+             android:textStyle="bold" />
+ 
+@@ -97,7 +97,7 @@
+             android:layout_marginTop="20dp"
+             android:text="CREATE ACCOUNT"
+             android:textColor="#000000"
+-            android:backgroundTint="#39FF14"
++            android:backgroundTint="#FF5FA2"
+             android:textStyle="bold"
+             android:textSize="14sp" />
+     </LinearLayout>
+@@ -116,7 +116,7 @@
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:text="ACCOUNT TIPS"
+-            android:textColor="#39FF14"
++            android:textColor="#FF5FA2"
+             android:textSize="12sp"
+             android:textStyle="bold" />
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_mod_install.xml b/app_pojavlauncher/src/main/res/layout/fragment_mod_install.xml
+index 16a6dc8..76ad1f9 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_mod_install.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_mod_install.xml
+@@ -131,7 +131,7 @@
+                         android:paddingHorizontal="@dimen/_10sdp"
+                         android:paddingVertical="@dimen/_4sdp"
+                         android:background="@drawable/bg_green_pill"
+-                        android:textColor="#121212"
++                        android:textColor="#120E1F"
+                         android:textSize="@dimen/_11ssp"
+                         android:textStyle="bold"
+                         tools:text="Fabric 1.21.1" />
+@@ -210,7 +210,7 @@
+             android:stateListAnimator="@null"
+             android:text="@string/mod_install_now"
+             android:textAllCaps="true"
+-            android:textColor="#121212"
++            android:textColor="#120E1F"
+             android:textSize="@dimen/_15ssp"
+             android:textStyle="bold" />
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_mod_search.xml b/app_pojavlauncher/src/main/res/layout/fragment_mod_search.xml
+index 5cd6500..e9569a9 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_mod_search.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_mod_search.xml
+@@ -11,7 +11,7 @@
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:orientation="vertical"
+-        android:background="#1C1C1C"
++        android:background="#1A1530"
+         android:paddingTop="8dp"
+         android:paddingBottom="8dp">
+ 
+@@ -31,7 +31,7 @@
+                 android:background="?android:attr/selectableItemBackgroundBorderless"
+                 android:src="@drawable/ic_arrow_back_white"
+                 android:contentDescription="@string/global_back"
+-                android:tint="#39FF14" />
++                android:tint="#FF5FA2" />
+ 
+             <TextView
+                 android:id="@+id/mod_store_title"
+@@ -95,7 +95,7 @@
+                 android:background="@drawable/background_card"
+                 android:padding="7dp"
+                 android:src="@drawable/ic_filter"
+-                android:tint="#39FF14" />
++                android:tint="#FF5FA2" />
+ 
+         </LinearLayout>
+ 
+@@ -108,7 +108,7 @@
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:indeterminate="true"
+-        android:progressTint="#39FF14"
++        android:progressTint="#FF5FA2"
+         android:visibility="gone" />
+ 
+     <!-- Mod list -->
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_mod_search_tabbed.xml b/app_pojavlauncher/src/main/res/layout/fragment_mod_search_tabbed.xml
+index 5c5c123..d0ac831 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_mod_search_tabbed.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_mod_search_tabbed.xml
+@@ -11,7 +11,7 @@
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:orientation="vertical"
+-        android:background="#1C1C1C"
++        android:background="#1A1530"
+         android:paddingTop="8dp"
+         android:paddingBottom="8dp">
+ 
+@@ -30,7 +30,7 @@
+                 android:background="?android:attr/selectableItemBackgroundBorderless"
+                 android:src="@drawable/ic_arrow_back_white"
+                 android:contentDescription="@string/global_back"
+-                android:tint="#39FF14" />
++                android:tint="#FF5FA2" />
+ 
+             <TextView
+                 android:id="@+id/mod_store_title"
+@@ -93,7 +93,7 @@
+                 android:background="@drawable/background_card"
+                 android:padding="7dp"
+                 android:src="@drawable/ic_filter"
+-                android:tint="#39FF14" />
++                android:tint="#FF5FA2" />
+ 
+         </LinearLayout>
+ 
+@@ -121,7 +121,7 @@
+         android:id="@+id/tab_indicator"
+         android:layout_width="0dp"
+         android:layout_height="2dp"
+-        android:background="#39FF14" />
++        android:background="#FF5FA2" />
+ 
+     <!-- ── VIEWPAGER ── -->
+     <androidx.viewpager2.widget.ViewPager2
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_select_auth_method.xml b/app_pojavlauncher/src/main/res/layout/fragment_select_auth_method.xml
+index 5481d9f..adac88c 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_select_auth_method.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_select_auth_method.xml
+@@ -21,7 +21,7 @@
+         <TextView
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+-            android:text="CS LAUNCHER v2"
++            android:text="Ira Launcher"
+             android:textColor="#A6FF3D"
+             android:textSize="@dimen/_18ssp"
+             android:textStyle="bold"
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_settings_fastclient.xml b/app_pojavlauncher/src/main/res/layout/fragment_settings_fastclient.xml
+index d64a58e..72f9640 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_settings_fastclient.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_settings_fastclient.xml
+@@ -37,7 +37,7 @@
+                     android:layout_width="@dimen/_28sdp"
+                     android:layout_height="@dimen/_28sdp"
+                     android:src="@drawable/ic_menu_settings"
+-                    android:tint="#39FF14"
++                    android:tint="#FF5FA2"
+                     android:scaleType="fitCenter"
+                     android:contentDescription="FastClient" />
+ 
+@@ -73,7 +73,7 @@
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"
+                     android:checked="false"
+-                    android:thumbTint="#39FF14"
++                    android:thumbTint="#FF5FA2"
+                     android:trackTint="#4D2A00" />
+ 
+             </LinearLayout>
+@@ -84,7 +84,7 @@
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:text="⚡ FastClient v1.6.2 — Active"
+-                android:textColor="#39FF14"
++                android:textColor="#FF5FA2"
+                 android:textSize="@dimen/_11ssp"
+                 android:textStyle="bold"
+                 android:paddingStart="@dimen/_54sdp"
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_skin_manager.xml b/app_pojavlauncher/src/main/res/layout/fragment_skin_manager.xml
+index 2860608..f2b28a6 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_skin_manager.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_skin_manager.xml
+@@ -22,7 +22,7 @@
+         <View
+             android:layout_width="4dp"
+             android:layout_height="32dp"
+-            android:background="#39FF14"
++            android:background="#FF5FA2"
+             android:layout_marginEnd="12dp"/>
+ 
+         <LinearLayout
+@@ -35,7 +35,7 @@
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:text="Skin Manager"
+-                android:textColor="#39FF14"
++                android:textColor="#FF5FA2"
+                 android:textSize="18sp"
+                 android:textStyle="bold" />
+ 
+@@ -81,7 +81,7 @@
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"
+                     android:text="3D PREVIEW (DRAG TO ROTATE)"
+-                    android:textColor="#39FF14"
++                    android:textColor="#FF5FA2"
+                     android:textSize="11sp"
+                     android:textStyle="bold"
+                     android:background="#DD090D10"
+@@ -126,7 +126,7 @@
+                         android:layout_height="32dp"
+                         android:text="AUTO"
+                         android:textSize="9sp"
+-                        android:textColor="#39FF14"
++                        android:textColor="#FF5FA2"
+                         android:background="@drawable/bg_profile_button"
+                         android:layout_marginEnd="4dp" />
+ 
+@@ -164,7 +164,7 @@
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"
+                     android:text="SKIN CUSTOMIZATION"
+-                    android:textColor="#39FF14"
++                    android:textColor="#FF5FA2"
+                     android:textSize="13sp"
+                     android:textStyle="bold"
+                     android:letterSpacing="0.08"
+@@ -191,7 +191,7 @@
+                         android:text="Alex (Slim Arms)"
+                         android:textColor="#AAAAAA"
+                         android:textSize="13sp"
+-                        android:thumbTint="#39FF14"
++                        android:thumbTint="#FF5FA2"
+                         android:trackTint="#333333" />
+                 </LinearLayout>
+ 
+@@ -264,7 +264,7 @@
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"
+                     android:text="CAPE CUSTOMIZATION"
+-                    android:textColor="#39FF14"
++                    android:textColor="#FF5FA2"
+                     android:textSize="13sp"
+                     android:textStyle="bold"
+                     android:letterSpacing="0.08"
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_version_picker.xml b/app_pojavlauncher/src/main/res/layout/fragment_version_picker.xml
+index bcb852a..a694481 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_version_picker.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_version_picker.xml
+@@ -4,7 +4,7 @@
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
+     android:orientation="vertical"
+-    android:background="#121212">
++    android:background="#120E1F">
+ 
+     <!-- Top Bar -->
+     <LinearLayout
+@@ -12,7 +12,7 @@
+         android:layout_height="@dimen/_52sdp"
+         android:gravity="center_vertical"
+         android:orientation="horizontal"
+-        android:background="#1E1E1E"
++        android:background="#1D1730"
+         android:paddingHorizontal="@dimen/padding_medium">
+ 
+         <ImageButton
+@@ -78,7 +78,7 @@
+         android:layout_height="@dimen/_48sdp"
+         android:gravity="center"
+         android:orientation="horizontal"
+-        android:background="#1E1E1E"
++        android:background="#1D1730"
+         android:paddingHorizontal="@dimen/_16sdp"
+         android:visibility="gone">
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/item_curseforge_world.xml b/app_pojavlauncher/src/main/res/layout/item_curseforge_world.xml
+index 631f06e..c1ca5c9 100644
+--- a/app_pojavlauncher/src/main/res/layout/item_curseforge_world.xml
++++ b/app_pojavlauncher/src/main/res/layout/item_curseforge_world.xml
+@@ -72,13 +72,13 @@
+                 android:layout_width="16dp"
+                 android:layout_height="16dp"
+                 android:src="@drawable/ic_download"
+-                android:tint="#39FF14" />
++                android:tint="#FF5FA2" />
+ 
+             <TextView
+                 android:id="@+id/world_downloads"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+-                android:textColor="#39FF14"
++                android:textColor="#FF5FA2"
+                 android:textSize="11sp"
+                 android:layout_marginTop="2dp" />
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/item_custom_control_menu.xml b/app_pojavlauncher/src/main/res/layout/item_custom_control_menu.xml
+index 80f5991..a675a58 100644
+--- a/app_pojavlauncher/src/main/res/layout/item_custom_control_menu.xml
++++ b/app_pojavlauncher/src/main/res/layout/item_custom_control_menu.xml
+@@ -17,7 +17,7 @@
+         android:id="@+id/menu_item_icon"
+         android:layout_width="24dp"
+         android:layout_height="24dp"
+-        android:tint="#39FF14"
++        android:tint="#FF5FA2"
+         android:scaleType="fitCenter"
+         android:contentDescription="@null" />
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/item_home_profile_card.xml b/app_pojavlauncher/src/main/res/layout/item_home_profile_card.xml
+index 66f7907..efbdd3e 100644
+--- a/app_pojavlauncher/src/main/res/layout/item_home_profile_card.xml
++++ b/app_pojavlauncher/src/main/res/layout/item_home_profile_card.xml
+@@ -81,7 +81,7 @@
+                 android:layout_height="20dp"
+                 android:layout_gravity="center"
+                 android:src="@drawable/ic_play_arrow"
+-                android:tint="#121212" />
++                android:tint="#120E1F" />
+ 
+         </FrameLayout>
+ 
+diff --git a/app_pojavlauncher/src/main/res/layout/item_mod_version.xml b/app_pojavlauncher/src/main/res/layout/item_mod_version.xml
+index 8814ddc..6bfe622 100644
+--- a/app_pojavlauncher/src/main/res/layout/item_mod_version.xml
++++ b/app_pojavlauncher/src/main/res/layout/item_mod_version.xml
+@@ -94,7 +94,7 @@
+                     android:id="@+id/tv_badge_stable"
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"
+-                    android:textColor="#39FF14"
++                    android:textColor="#FF5FA2"
+                     android:textSize="9sp"
+                     android:textStyle="bold"
+                     android:background="@drawable/bg_stable_pill"
+diff --git a/app_pojavlauncher/src/main/res/layout/view_progress.xml b/app_pojavlauncher/src/main/res/layout/view_progress.xml
+index 4b525a9..2ec07d2 100644
+--- a/app_pojavlauncher/src/main/res/layout/view_progress.xml
++++ b/app_pojavlauncher/src/main/res/layout/view_progress.xml
+@@ -72,7 +72,7 @@
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:text="0%"
+-            android:textColor="#39FF14"
++            android:textColor="#FF5FA2"
+             android:textSize="14sp"
+             android:textStyle="bold"
+             app:layout_constraintEnd_toEndOf="parent"
+diff --git a/app_pojavlauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/app_pojavlauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+index 858386c..367ac30 100644
+--- a/app_pojavlauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
++++ b/app_pojavlauncher/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+@@ -1,6 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+-    <background android:drawable="@color/ic_launcher_background"/>
+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+-    <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
++    <background android:drawable="@color/cu_bg_app"/>
++    <foreground android:drawable="@drawable/ira_icon_fg"/>
+ </adaptive-icon>
+diff --git a/app_pojavlauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml b/app_pojavlauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+index 858386c..367ac30 100644
+--- a/app_pojavlauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
++++ b/app_pojavlauncher/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+@@ -1,6 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+-    <background android:drawable="@color/ic_launcher_background"/>
+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+-    <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
++    <background android:drawable="@color/cu_bg_app"/>
++    <foreground android:drawable="@drawable/ira_icon_fg"/>
+ </adaptive-icon>
+diff --git a/app_pojavlauncher/src/main/res/values-af/strings.xml b/app_pojavlauncher/src/main/res/values-af/strings.xml
+index f8968e3..a2810c3 100644
+--- a/app_pojavlauncher/src/main/res/values-af/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-af/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Wahlweise einen Mod-Installer</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher ist unerwartet abgestürzt</string>
++    <string name="error_fatal">Ira Launcher ist unerwartet abgestürzt</string>
+     <string name="error_no_version">Keine Version!</string>
+     <string name="error_show_more">Mehr anzeigen</string>
+     <string name="error_show_less">Weniger anzeigen</string>
+diff --git a/app_pojavlauncher/src/main/res/values-ar/strings.xml b/app_pojavlauncher/src/main/res/values-ar/strings.xml
+index e84e9b7..a3ce123 100644
+--- a/app_pojavlauncher/src/main/res/values-ar/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ar/strings.xml
+@@ -13,7 +13,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">حدد مشغل مودات لتثبيته</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">لقد توقف CS Launcher بشكل غير متوقع</string>
++    <string name="error_fatal">لقد توقف Ira Launcher بشكل غير متوقع</string>
+     <string name="error_no_version">لا يوجد إصدار!</string>
+     <string name="error_show_more">اظهر المزيد</string>
+     <string name="error_show_less">أظهِر أقل</string>
+@@ -186,7 +186,7 @@
+     <string name="pedit_renderer">العارض</string>
+     <string name="arc_capes_desc">يفعل أوشحه من Cosmetica, (المعروفة مسبقًا ب Arc). لمزيد من المعلومات، يرجى زيارة https://cosmetica.cc, يتطلب Optifine لكي يعمل.</string>
+     <string name="notif_channel_name">عام</string>
+-    <string name="lazy_service_default_title">خدمة CS Launcher في المقدمة</string>
++    <string name="lazy_service_default_title">خدمة Ira Launcher في المقدمة</string>
+     <string name="mcl_setting_veroption_installed">مثبت</string>
+     <string name="use_global_default">(استخدم الافتراضي العام)</string>
+     <string name="default_control">مخطط التحكم الأفتراضي</string>
+diff --git a/app_pojavlauncher/src/main/res/values-az-rAZ/strings.xml b/app_pojavlauncher/src/main/res/values-az-rAZ/strings.xml
+index 4034749..93f4be0 100644
+--- a/app_pojavlauncher/src/main/res/values-az-rAZ/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-az-rAZ/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Mod quraşdırıcısını seçin</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher gözlənilmədən çökdü</string>
++    <string name="error_fatal">Ira Launcher gözlənilmədən çökdü</string>
+     <string name="error_no_version">Versiya yoxdur!</string>
+     <string name="error_show_more">Daha çox göstər</string>
+     <string name="error_show_less">Daha az göstər</string>
+@@ -149,7 +149,7 @@
+     <string name="global_delete">Sil</string>
+     <string name="arc_capes_desc">Cosmetica-dan (əvvəllər Arc) qapaqları işə salır. Əlavə məlumat üçün https://cosmetica.cc saytına daxil olun. OptiFine tələb edir.</string>
+     <string name="notif_channel_name">Ümumi</string>
+-    <string name="lazy_service_default_title">CS Launcher Önplan Xidməti</string>
++    <string name="lazy_service_default_title">Ira Launcher Önplan Xidməti</string>
+     <string name="use_global_default">(Qlobal defoltdan istifadə edin)</string>
+     <string name="default_control">Defolt controlmap</string>
+     <string name="progresslayout_tasks_in_progress">%d tapşırıq davam edir</string>
+diff --git a/app_pojavlauncher/src/main/res/values-ba/strings.xml b/app_pojavlauncher/src/main/res/values-ba/strings.xml
+index 5c1808b..df2aeae 100644
+--- a/app_pojavlauncher/src/main/res/values-ba/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ba/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Мода ҡуйыусыһын һайлағыҙ</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">Көтмәгәндә CS Launcher программаһының эше боҙолоп китә</string>
++    <string name="error_fatal">Көтмәгәндә Ira Launcher программаһының эше боҙолоп китә</string>
+     <string name="error_no_version">Версиялар юҡ!</string>
+     <string name="error_show_more">Күберәк</string>
+     <string name="error_show_less">Әҙерәк</string>
+diff --git a/app_pojavlauncher/src/main/res/values-bn-rBD/strings.xml b/app_pojavlauncher/src/main/res/values-bn-rBD/strings.xml
+index d1c7ba3..070215d 100644
+--- a/app_pojavlauncher/src/main/res/values-bn-rBD/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-bn-rBD/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">একটি মোড ইনস্টলার নির্বাচন করুন</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher অপ্রত্যাশিতভাবে ক্র্যাশ হয়েছে</string>
++    <string name="error_fatal">Ira Launcher অপ্রত্যাশিতভাবে ক্র্যাশ হয়েছে</string>
+     <string name="error_no_version">কোন ভার্সন নেই!</string>
+     <string name="error_show_more">আরো দেখুন</string>
+     <string name="error_show_less">কম দেখান</string>
+diff --git a/app_pojavlauncher/src/main/res/values-ca/strings.xml b/app_pojavlauncher/src/main/res/values-ca/strings.xml
+index a1f7674..749333c 100644
+--- a/app_pojavlauncher/src/main/res/values-ca/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ca/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Selecciona un mod per afegir</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher s’ha parat inesperadament</string>
++    <string name="error_fatal">Ira Launcher s’ha parat inesperadament</string>
+     <string name="error_no_version">Cap versio!</string>
+     <string name="error_show_more">Mostra més</string>
+     <string name="error_show_less">Mostrar menys</string>
+@@ -94,7 +94,7 @@
+     <string name="pedit_java_runtime">Runtime de Java</string>
+     <string name="pedit_renderer">Renderitzador</string>
+     <string name="arc_capes_desc">Activa les capes de Cosmetica (anteriorment Arc). Per a més informació visiteu https://cosmetica.cc. Requereix l\'OptiFine.</string>
+-    <string name="lazy_service_default_title">Servei de primer plà del CS Launcher</string>
++    <string name="lazy_service_default_title">Servei de primer plà del Ira Launcher</string>
+     <string name="use_global_default">(Usa el valor global per defecte)</string>
+     <string name="default_control">Mapa de control per defecte</string>
+     <string name="progresslayout_tasks_in_progress">%d tasques en procés</string>
+diff --git a/app_pojavlauncher/src/main/res/values-cs/strings.xml b/app_pojavlauncher/src/main/res/values-cs/strings.xml
+index 930c34b..d24087c 100644
+--- a/app_pojavlauncher/src/main/res/values-cs/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-cs/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Vyberte instalátor módů</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher neočekávaně spadl</string>
++    <string name="error_fatal">Ira Launcher neočekávaně spadl</string>
+     <string name="error_no_version">Žádná verze!</string>
+     <string name="error_show_more">Zobrazit více</string>
+     <string name="error_show_less">Zobrazit méně</string>
+@@ -210,7 +210,7 @@
+     <string name="arc_capes_title">Kápě Cosmetica</string>
+     <string name="arc_capes_desc">Zapne kápě z Cosmeticy (dříve Arc) Pro více informací navštivte https://cosmetica.cc. Vyžaduje OptiFine.</string>
+     <string name="notif_channel_name">Všeobecné</string>
+-    <string name="lazy_service_default_title">CS Launcher služba na popředí</string>
++    <string name="lazy_service_default_title">Ira Launcher služba na popředí</string>
+     <string name="mcl_setting_veroption_installed">Nainstalováno</string>
+     <string name="use_global_default">(Užít globální výchozí nastavení)</string>
+     <string name="default_control">Výchozí ovládání</string>
+@@ -408,7 +408,7 @@
+     <string name="mg_renderer_summary_computeShaderext">Může pomoci s chybami shaderpacků. Zakažte, pokud to není třeba, může samo způsobovat pády.</string>
+     <string name="mg_renderer_title_multidrawCompute">Použít výpočty mnohonásobnou emulace</string>
+     <string name="mg_renderer_summary_multidrawCompute">Používá výpočty stínů pro mnohonásobnou emulaci</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Na demo účtech jsou podporovány pouze Vanilla verze 1.3.1 a výše</string>
+     <string name="demo_unsupported">Demo profil není podporován</string>
+     <string name="change_account">Pro použití této funkce prosím změňte účty</string>
+diff --git a/app_pojavlauncher/src/main/res/values-de/strings.xml b/app_pojavlauncher/src/main/res/values-de/strings.xml
+index 0bea140..b43f6cb 100644
+--- a/app_pojavlauncher/src/main/res/values-de/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-de/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Wähle einen Mod-Installer</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher ist unerwartet abgestürzt</string>
++    <string name="error_fatal">Ira Launcher ist unerwartet abgestürzt</string>
+     <string name="error_no_version">Keine Version!</string>
+     <string name="error_show_more">Mehr anzeigen</string>
+     <string name="error_show_less">Weniger anzeigen</string>
+@@ -210,7 +210,7 @@
+     <string name="arc_capes_title">Cosmetica-Umhänge</string>
+     <string name="arc_capes_desc">Aktiviert Umhänge von Cosmetica (früher Arc). Für weitere Informationen, siehe https://cosmetica.cc. OptiFine wird benötigt.</string>
+     <string name="notif_channel_name">Allgemein</string>
+-    <string name="lazy_service_default_title">CS Launcher-Vordergrunddienst</string>
++    <string name="lazy_service_default_title">Ira Launcher-Vordergrunddienst</string>
+     <string name="mcl_setting_veroption_installed">Installiert</string>
+     <string name="use_global_default">(Standardvorgaben verwenden)</string>
+     <string name="default_control">Standard-Steuerung</string>
+@@ -402,7 +402,7 @@ Um die offizielle Download-Quelle zu verwenden, drücke \"Auf offizielle Seite u
+     <string name="mg_renderer_summary_computeShaderext">Kann bei Shaderpack-Problemen helfen. Deaktivieren, wenn nicht benötigt, kann Abstürze verursachen.</string>
+     <string name="mg_renderer_title_multidrawCompute">Nutze die Compute Multidraw-Emulation</string>
+     <string name="mg_renderer_summary_multidrawCompute">Verwendet den Compute-Shader Shader für die Multidraw-Emulation</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Auf Demo-Konten wird nur Vanilla 1.3.1 unterstützt</string>
+     <string name="demo_unsupported">Demo-Profil wird nicht unterstützt</string>
+     <string name="change_account">Bitte wechsle das Konto, um diese Funktion zu nutzen</string>
+diff --git a/app_pojavlauncher/src/main/res/values-el/strings.xml b/app_pojavlauncher/src/main/res/values-el/strings.xml
+index ebe91bc..5662cf9 100644
+--- a/app_pojavlauncher/src/main/res/values-el/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-el/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Επιλέξτε ένα πρόγραμμα εγκατάστασης mod</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">Ο CS Launcher κατέρρευσε απροσδόκητα</string>
++    <string name="error_fatal">Ο Ira Launcher κατέρρευσε απροσδόκητα</string>
+     <string name="error_no_version">Καμία έκδοση!</string>
+     <string name="error_show_more">Εμφάνιση περισσότερων</string>
+     <string name="error_show_less">Εμφάνιση λιγότερων</string>
+@@ -180,7 +180,7 @@
+     <string name="arc_capes_desc">Ενεργοποιεί κάπες από τη Cosmetica (προηγουμένως Arc). Για περισσότερες πληροφορίες, παρακαλώ επισκεφθείτε την ιστοσελίδα https://cosmetica.cc. Απαιτείται 
+ το OptiFine.</string>
+     <string name="notif_channel_name">Γενικά</string>
+-    <string name="lazy_service_default_title">Υπηρεσία Προσκήνιου CS Launcher</string>
++    <string name="lazy_service_default_title">Υπηρεσία Προσκήνιου Ira Launcher</string>
+     <string name="use_global_default">(Χρήση της γενικής προεπιλογής)</string>
+     <string name="default_control">Προεπιλεγμένος χάρτης ελέγχου</string>
+     <string name="progresslayout_tasks_in_progress">%d εργασίες σε εξέλιξη</string>
+diff --git a/app_pojavlauncher/src/main/res/values-es/strings.xml b/app_pojavlauncher/src/main/res/values-es/strings.xml
+index 7b53d6a..de03f5f 100644
+--- a/app_pojavlauncher/src/main/res/values-es/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-es/strings.xml
+@@ -12,7 +12,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Seleccione un instalador de modificaciones</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher se ha detenido de forma inesperada</string>
++    <string name="error_fatal">Ira Launcher se ha detenido de forma inesperada</string>
+     <string name="error_no_version">¡No hay versiones!</string>
+     <string name="error_show_more">Mostrar más</string>
+     <string name="error_show_less">Mostrar menos</string>
+@@ -197,7 +197,7 @@
+     <string name="arc_capes_title">Capas de Comestica</string>
+     <string name="arc_capes_desc">Activa las capas de Cosmetica (anteriormente Arc). Para más información ve a esta página https://cosmetica.cc. Necesitas Optifine.</string>
+     <string name="notif_channel_name">General</string>
+-    <string name="lazy_service_default_title">Servicio de primer plano de CS Launcher</string>
++    <string name="lazy_service_default_title">Servicio de primer plano de Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">Instalada</string>
+     <string name="use_global_default">(Usar predeterminado global)</string>
+     <string name="default_control">Controles por defecto</string>
+diff --git a/app_pojavlauncher/src/main/res/values-et-rEE/strings.xml b/app_pojavlauncher/src/main/res/values-et-rEE/strings.xml
+index 4cd43fe..e28668c 100644
+--- a/app_pojavlauncher/src/main/res/values-et-rEE/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-et-rEE/strings.xml
+@@ -111,7 +111,7 @@
+     <string name="arc_capes_title">Cosmetica keebid</string>
+     <string name="arc_capes_desc">Lubab Cosmetica (endine Arc) keebid. Rohkema teabe saamiseks külasta https://cosmetica.cc. Nõuab OptiFine\'i.</string>
+     <string name="notif_channel_name">Üldine</string>
+-    <string name="lazy_service_default_title">CS Launcher esiplaaniteenus</string>
++    <string name="lazy_service_default_title">Ira Launcher esiplaaniteenus</string>
+     <string name="notification_terminate">Sundsulge</string>
+     <string name="notification_game_runs">Mäng töötab!</string>
+     <string name="folder_dialog_create">Loo</string>
+diff --git a/app_pojavlauncher/src/main/res/values-fa-rIR/strings.xml b/app_pojavlauncher/src/main/res/values-fa-rIR/strings.xml
+index 2c1247e..f0d8a84 100644
+--- a/app_pojavlauncher/src/main/res/values-fa-rIR/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-fa-rIR/strings.xml
+@@ -181,7 +181,7 @@
+     <string name="arc_capes_title">شنل های Cosmetica</string>
+     <string name="arc_capes_desc">شنل های Cosmetica (قبلاً Arc) را فعال می کند. برای اطلاعات بیشتر لطفاً به https://cosmetica.cc مراجعه کنید. به OptiFine نیاز دارد.</string>
+     <string name="notif_channel_name">عمومی</string>
+-    <string name="lazy_service_default_title">سرویس پیش‌زمینه CS Launcher</string>
++    <string name="lazy_service_default_title">سرویس پیش‌زمینه Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">نصب شد</string>
+     <string name="use_global_default">(از پیش‌فرض استفاده کنید)</string>
+     <string name="progresslayout_tasks_in_progress">%d وظیفه در حال انجام</string>
+diff --git a/app_pojavlauncher/src/main/res/values-fil/strings.xml b/app_pojavlauncher/src/main/res/values-fil/strings.xml
+index 54761d4..fd87bb6 100644
+--- a/app_pojavlauncher/src/main/res/values-fil/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-fil/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Pumili ng mod installer</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">Ang CS Launcher ay hindi inaasahang nag-crash</string>
++    <string name="error_fatal">Ang Ira Launcher ay hindi inaasahang nag-crash</string>
+     <string name="error_no_version">Walang bersyon!</string>
+     <string name="error_show_more">Tignan ang error</string>
+     <string name="error_show_less">Magpakita ng kaunti</string>
+@@ -131,7 +131,7 @@
+     <string name="arc_capes_title">Capes galing sa Cosmetica</string>
+     <string name="arc_capes_desc">Pinapagana ang mga kapa mula sa Cosmetica (ang dating Arc). Para sa karagdagang impormasyon mangyaring bisitahin ang https://cosmetica.cc  Kinagangailangan ng OptiFine.</string>
+     <string name="notif_channel_name">Pangkalahatan</string>
+-    <string name="lazy_service_default_title">Serbisyong Harapan ng CS Launcher</string>
++    <string name="lazy_service_default_title">Serbisyong Harapan ng Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">Naka-Install</string>
+     <string name="of_dl_progress">Nagda-download %s</string>
+     <string name="preference_category_java_tweaks">Mga tweaks sa Java</string>
+diff --git a/app_pojavlauncher/src/main/res/values-fr/strings.xml b/app_pojavlauncher/src/main/res/values-fr/strings.xml
+index f2ae618..d9db4d8 100644
+--- a/app_pojavlauncher/src/main/res/values-fr/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-fr/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Sélectionnez un installateur de mods</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher a cessé de fonctionner de façon inattendue</string>
++    <string name="error_fatal">Ira Launcher a cessé de fonctionner de façon inattendue</string>
+     <string name="error_no_version">Aucune version !</string>
+     <string name="error_show_more">Afficher plus</string>
+     <string name="error_show_less">Afficher moins</string>
+@@ -204,7 +204,7 @@
+     <string name="arc_capes_title">Capes Cosmetica</string>
+     <string name="arc_capes_desc">Active les capes Cosmetica. Pour plus d\'informations visitez https://cosmetica.cc. Nécessite OptiFine.</string>
+     <string name="notif_channel_name">Général</string>
+-    <string name="lazy_service_default_title">Service de premier plan de CS Launcher</string>
++    <string name="lazy_service_default_title">Service de premier plan de Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">Installés</string>
+     <string name="use_global_default">(Utiliser la valeur globale par défaut)</string>
+     <string name="default_control">Contrôles par défaut</string>
+@@ -395,7 +395,7 @@
+     <string name="mg_renderer_summary_computeShaderext">Peut aider pour des bugs de shaders. À désactiver si ce n\'est pas nécessaire, peut causer des plantages.</string>
+     <string name="mg_renderer_title_multidrawCompute">Utiliser l\'émulation de calcul multidessin</string>
+     <string name="mg_renderer_summary_multidrawCompute">Utilise les nuanceurs de calcul pour l\'émulation multidessin</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Seules les versions Vanilla 1.3.1 et supérieures sont supportées sur les comptes de démo</string>
+     <string name="demo_unsupported">Profil de démo non pris en charge</string>
+     <string name="change_account">Veuillez changer de compte pour utiliser cette fonction</string>
+diff --git a/app_pojavlauncher/src/main/res/values-hu/strings.xml b/app_pojavlauncher/src/main/res/values-hu/strings.xml
+index 275a822..85405d1 100644
+--- a/app_pojavlauncher/src/main/res/values-hu/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-hu/strings.xml
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Válassz ki egy mod telepítőt</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">A CS Launcher váratlanul kicrashelt</string>
++    <string name="error_fatal">A Ira Launcher váratlanul kicrashelt</string>
+     <string name="error_no_version">Nincs verzió!</string>
+     <string name="error_show_more">Mutass többet</string>
+     <string name="error_show_less">Mutass kevesebbet</string>
+diff --git a/app_pojavlauncher/src/main/res/values-in/strings.xml b/app_pojavlauncher/src/main/res/values-in/strings.xml
+index 0cb7843..9844f0c 100644
+--- a/app_pojavlauncher/src/main/res/values-in/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-in/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Pilih sebuah instaler mod</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher tiba-tiba crash tanpa diduga</string>
++    <string name="error_fatal">Ira Launcher tiba-tiba crash tanpa diduga</string>
+     <string name="error_no_version">Tidak ada versi yang terdeteksi!</string>
+     <string name="error_show_more">Selengkapnya</string>
+     <string name="error_show_less">Tampilkan Sedikit</string>
+@@ -210,7 +210,7 @@
+     <string name="arc_capes_title">Capes Cosmetica</string>
+     <string name="arc_capes_desc">Mengaktifkan capes dari Cosmetica (sebelumnya Arc). Untuk informasi lebih lanjut silahkan kunjungi https://cosmetica.cc. Membutuhkan OptiFine.</string>
+     <string name="notif_channel_name">Umum</string>
+-    <string name="lazy_service_default_title">CS Launcher Sedang Berjalan Di Latar Depan</string>
++    <string name="lazy_service_default_title">Ira Launcher Sedang Berjalan Di Latar Depan</string>
+     <string name="mcl_setting_veroption_installed">Terpasang</string>
+     <string name="use_global_default">(Gunakan global bawaan)</string>
+     <string name="default_control">Kontrol bawaan</string>
+@@ -408,7 +408,7 @@
+     <string name="mg_renderer_summary_computeShaderext">Mungkin membantu mengatasi glitch pada shaderpack. Nonaktifkan jika tidak diperlukan, karena bisa menyebabkan crash.</string>
+     <string name="mg_renderer_title_multidrawCompute">Gunakan Emulasi Multidraw Compute</string>
+     <string name="mg_renderer_summary_multidrawCompute">Menggunakan compute shaders untuk emulasi multidraw</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Hanya Minecraft Vanilla versi 1.3.1 ke atas yang didukung untuk akun demo</string>
+     <string name="demo_unsupported">Profil Demo tidak di dukung</string>
+     <string name="change_account">Ganti akun terlebih dahulu untuk menggunakan fitur ini</string>
+diff --git a/app_pojavlauncher/src/main/res/values-it/strings.xml b/app_pojavlauncher/src/main/res/values-it/strings.xml
+index e2d5bb7..ce9e541 100644
+--- a/app_pojavlauncher/src/main/res/values-it/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-it/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Seleziona un installer mod</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher è crashato inaspettatamente</string>
++    <string name="error_fatal">Ira Launcher è crashato inaspettatamente</string>
+     <string name="error_no_version">Nessuna versione!</string>
+     <string name="error_show_more">Mostra altro</string>
+     <string name="error_show_less">Mostra meno</string>
+@@ -207,7 +207,7 @@
+     <string name="arc_capes_title">Mantelli Cosmetica</string>
+     <string name="arc_capes_desc">Abilità i mantelli di Cosmetica (precedentemente Arc). Per ulteriori informazioni visita https://cosmetica.cc. Necessita OptiFine.</string>
+     <string name="notif_channel_name">Generale</string>
+-    <string name="lazy_service_default_title">Servizio di Foreground CS Launcher</string>
++    <string name="lazy_service_default_title">Servizio di Foreground Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">Installato</string>
+     <string name="use_global_default">(Utilizza il predefinito globale)</string>
+     <string name="default_control">Controlli default</string>
+@@ -400,7 +400,7 @@ se vuoi scaricare dalla sorgente ufficiale premi \"Passa al sito ufficiale"\ e r
+     <string name="mg_renderer_summary_computeShaderext">Può aiutare con glich dei shaderpack. Disabilitare se non necessario, può causare crash.</string>
+     <string name="mg_renderer_title_multidrawCompute">Utilizza Calcola Emulazione Multidraw</string>
+     <string name="mg_renderer_summary_multidrawCompute">Usa i compute shaders per l\'emulazione multidraw</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Solo Vanilla 1.3.1 e superiori sono supportati su account demo</string>
+     <string name="demo_unsupported">Profilo demo non supportato</string>
+     <string name="change_account">Si prega di cambiare account per utilizzare questa funzione</string>
+diff --git a/app_pojavlauncher/src/main/res/values-iw/strings.xml b/app_pojavlauncher/src/main/res/values-iw/strings.xml
+index 26e0f5d..ecbd09d 100644
+--- a/app_pojavlauncher/src/main/res/values-iw/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-iw/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">בחר מתקין mod</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher קרס באופן בלתי צפוי</string>
++    <string name="error_fatal">Ira Launcher קרס באופן בלתי צפוי</string>
+     <string name="error_no_version">אין גרסה!</string>
+     <string name="error_show_more">הצג עוד</string>
+     <string name="error_show_less">הצג פחות</string>
+@@ -201,7 +201,7 @@
+     <string name="pedit_renderer">רינדור</string>
+     <string name="arc_capes_desc">מאפשר שכמיות מאת Cosmetica (לשעבר Arc). לקבלת מידע נוסף, בקרו ב- https://cosmetica.cc. דורש OptiFine.</string>
+     <string name="notif_channel_name">כללי</string>
+-    <string name="lazy_service_default_title">שירות הרקע של CS Launcher</string>
++    <string name="lazy_service_default_title">שירות הרקע של Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">מותקן</string>
+     <string name="use_global_default">(השתמש בהגדרות ברירת המחדל הגלובליות)</string>
+     <string name="default_control">מפת בקר ברירת מחדל</string>
+@@ -382,7 +382,7 @@
+     <string name="mg_renderer_summary_gl43exts">עשוי לעזור עם תקלות ב-shaderpack. השבת אם אין צורך בכך, עלול לגרום לקריסות.</string>
+     <string name="mg_renderer_title_computeShaderext">פרסם את הרחבת Shader החישוב הניסיונית</string>
+     <string name="mg_renderer_summary_computeShaderext">עשוי לעזור עם תקלות ב-shaderpack. השבת אם אין צורך בכך, עלול לגרום לקריסות.</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">רק Vanilla 1.3.1 ומעלה נתמכים בחשבונות דמו.</string>
+     <string name="demo_unsupported">פרופיל demo אינו נתמך</string>
+     <string name="change_account">בבקשה תשנה או תשני חשבונות כדי להשתמש באפשרות זו</string>
+diff --git a/app_pojavlauncher/src/main/res/values-ja/strings.xml b/app_pojavlauncher/src/main/res/values-ja/strings.xml
+index 07a12a2..ad879e3 100644
+--- a/app_pojavlauncher/src/main/res/values-ja/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ja/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -13,7 +13,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Mod インストーラーを選択</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher が異常終了しました</string>
++    <string name="error_fatal">Ira Launcher が異常終了しました</string>
+     <string name="error_no_version">バージョンがありません</string>
+     <string name="error_show_more">詳細を表示</string>
+     <string name="error_show_less">詳細を閉じる</string>
+@@ -184,7 +184,7 @@
+     <string name="arc_capes_title">コスメチカ・ケープズ</string>
+     <string name="arc_capes_desc">Cosmetica（以前のArc）のケープを有効にします。詳細については、https：//cosmetica.ccをご覧ください。 OptiFineが必要です。</string>
+     <string name="notif_channel_name">一般</string>
+-    <string name="lazy_service_default_title">CS Launcher フォアグラウンドサービス</string>
++    <string name="lazy_service_default_title">Ira Launcher フォアグラウンドサービス</string>
+     <string name="mcl_setting_veroption_installed">インストール済み</string>
+     <string name="use_global_default">(グローバル既定値を使用する)</string>
+     <string name="progresslayout_tasks_in_progress">%d タスクが進行中</string>
+@@ -282,5 +282,5 @@
+     <string name="controller_button_select">選択...</string>
+     <string name="customctrl_visibility_title">コントロールの可視性</string>
+     <string name="preference_experimental_title">実験的なもの</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+ </resources>
+diff --git a/app_pojavlauncher/src/main/res/values-kk/strings.xml b/app_pojavlauncher/src/main/res/values-kk/strings.xml
+index 20fb059..0352bae 100644
+--- a/app_pojavlauncher/src/main/res/values-kk/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-kk/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Мод орнатқыш таңдау</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher кенет іркілді</string>
++    <string name="error_fatal">Ira Launcher кенет іркілді</string>
+     <string name="error_no_version">Нұсқа жоқ!</string>
+     <string name="error_show_more">Көрсету</string>
+     <string name="error_show_less">Жасыру</string>
+diff --git a/app_pojavlauncher/src/main/res/values-ko/strings.xml b/app_pojavlauncher/src/main/res/values-ko/strings.xml
+index 3b48570..a18748d 100644
+--- a/app_pojavlauncher/src/main/res/values-ko/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ko/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">모드 설치기를 선택하세요</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher에 예기치 못한 충돌이 발생했어요</string>
++    <string name="error_fatal">Ira Launcher에 예기치 못한 충돌이 발생했어요</string>
+     <string name="error_no_version">버전이 없습니다!</string>
+     <string name="error_show_more">더 보기</string>
+     <string name="error_show_less">간략히 보기</string>
+@@ -209,7 +209,7 @@
+ 더 많은 정보를 위해 https://cosmetica.cc 를 방문해주세요.
+ 옵티파인이 필요합니다.</string>
+     <string name="notif_channel_name">일반</string>
+-    <string name="lazy_service_default_title">CS Launcher 포그라운드 서비스</string>
++    <string name="lazy_service_default_title">Ira Launcher 포그라운드 서비스</string>
+     <string name="mcl_setting_veroption_installed">설치됨</string>
+     <string name="use_global_default">(글로벌 기본값 사용)</string>
+     <string name="default_control">기본 조작</string>
+@@ -399,7 +399,7 @@
+     <string name="mg_renderer_summary_computeShaderext">쉐이더팩 버그 현상에 도움이 될 수 있습니다. 충돌을 유발할 수 있으므로 필요하지 않다면 비활성화하세요.</string>
+     <string name="mg_renderer_title_multidrawCompute">Compute 기반 Multidraw 에뮬레이션 사용</string>
+     <string name="mg_renderer_summary_multidrawCompute">Multidraw 에뮬레이션에 Compute 쉐이더를 사용합니다</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">데모 계정에서는 바닐라 1.3.1 이상만 지원합니다</string>
+     <string name="demo_unsupported">데모 프로필 지원 안함</string>
+     <string name="change_account">이 기능을 사용하려면 계정을 변경하세요</string>
+diff --git a/app_pojavlauncher/src/main/res/values-la/strings.xml b/app_pojavlauncher/src/main/res/values-la/strings.xml
+index 06d02f1..b545fda 100644
+--- a/app_pojavlauncher/src/main/res/values-la/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-la/strings.xml
+@@ -9,7 +9,7 @@
+     <string name="warning_remove_account">Et ob hoc remotus!</string>
+     <!-- AlertDialog title -->
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher crashed subito</string>
++    <string name="error_fatal">Ira Launcher crashed subito</string>
+     <!-- Toast messages -->
+     <!--
+     <string name="toast_3">Exit</string>
+diff --git a/app_pojavlauncher/src/main/res/values-land/styles.xml b/app_pojavlauncher/src/main/res/values-land/styles.xml
+index 2bf95b9..cedd3f7 100644
+--- a/app_pojavlauncher/src/main/res/values-land/styles.xml
++++ b/app_pojavlauncher/src/main/res/values-land/styles.xml
+@@ -8,51 +8,51 @@
+         <item name="android:windowContentOverlay">@null</item>
+         <item name="android:windowFullscreen">true</item>
+         <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
+         <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
+         <item name="android:textSize">@dimen/_14ssp</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/minebutton_color</item>
+         <item name="colorTextPrimary">@color/primary_text</item>
+         <item name="colorTextSecondary">@color/secondary_text</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
+-        <item name="colorAccent">#39FF14</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
++        <item name="colorAccent">#FF5FA2</item>
+         <item name="colorOnSurface">@color/primary_text</item>
+         <item name="colorOnSurfaceVariant">@color/secondary_text</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.Gradient">
+         <item name="bgMainDrawable">@drawable/bg_gradient_default</item>
+         <item name="android:windowBackground">@drawable/bg_gradient_default</item>
+         <item name="colorBgBottomBar">@color/cu_bg_bottom_bar</item>
+         <item name="colorBgStatusBar">@color/cu_bg_status_bar</item>
+-        <item name="colorAccent">#39FF14</item>
++        <item name="colorAccent">#FF5FA2</item>
+     </style>
+ 
+     <!-- ── Midnight Blue ────────────────────────────────────── -->
+     <style name="AppTheme.MidnightBlue">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/mb_accent</item>
+         <item name="colorTextPrimary">@color/mb_text_primary</item>
+         <item name="colorTextSecondary">@color/mb_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#1E90FF</item>
+         <item name="colorOnSurface">@color/mb_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/mb_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.MidnightBlue.Gradient">
+         <item name="android:statusBarColor">@color/mb_bg_status_bar</item>
+@@ -66,22 +66,22 @@
+ 
+     <!-- ── Forest Green ─────────────────────────────────────── -->
+     <style name="AppTheme.ForestGreen">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/fg_accent</item>
+         <item name="colorTextPrimary">@color/fg_text_primary</item>
+         <item name="colorTextSecondary">@color/fg_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#4CAF50</item>
+         <item name="colorOnSurface">@color/fg_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/fg_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.ForestGreen.Gradient">
+         <item name="android:statusBarColor">@color/fg_bg_status_bar</item>
+@@ -95,22 +95,22 @@
+ 
+     <!-- ── Crimson ───────────────────────────────────────────── -->
+     <style name="AppTheme.Crimson">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/cr_accent</item>
+         <item name="colorTextPrimary">@color/cr_text_primary</item>
+         <item name="colorTextSecondary">@color/cr_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#E53935</item>
+         <item name="colorOnSurface">@color/cr_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/cr_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.Crimson.Gradient">
+         <item name="android:statusBarColor">@color/cr_bg_status_bar</item>
+@@ -124,22 +124,22 @@
+ 
+     <!-- ── Amethyst ──────────────────────────────────────────── -->
+     <style name="AppTheme.Amethyst">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/am_accent</item>
+         <item name="colorTextPrimary">@color/am_text_primary</item>
+         <item name="colorTextSecondary">@color/am_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#9C27B0</item>
+         <item name="colorOnSurface">@color/am_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/am_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.Amethyst.Gradient">
+         <item name="android:statusBarColor">@color/am_bg_status_bar</item>
+@@ -153,17 +153,17 @@
+ 
+     <!-- ── Arctic ───────────────────────────────────────────── -->
+     <style name="AppTheme.Arctic">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/ar_accent</item>
+         <item name="colorTextPrimary">@color/ar_text_primary</item>
+         <item name="colorTextSecondary">@color/ar_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#00BCD4</item>
+     </style>
+     <style name="AppTheme.Arctic.Gradient">
+@@ -176,8 +176,8 @@
+         <item name="colorAccent">#00BCD4</item>
+         <item name="colorOnSurface">@color/ar_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/ar_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+ 
+     <style name="LauncherMenuButton.Universal" parent="LauncherMenuButton">
+diff --git a/app_pojavlauncher/src/main/res/values-lol-rAA/strings.xml b/app_pojavlauncher/src/main/res/values-lol-rAA/strings.xml
+index 9c3cd80..e3ef6b2 100644
+--- a/app_pojavlauncher/src/main/res/values-lol-rAA/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-lol-rAA/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Chooz mod installr</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher haz unexpectadly crashd</string>
++    <string name="error_fatal">Ira Launcher haz unexpectadly crashd</string>
+     <string name="error_no_version">No vershun!</string>
+     <string name="error_show_more">Show mor</string>
+     <string name="error_show_less">Show les</string>
+@@ -155,7 +155,7 @@
+     <string name="pedit_java_runtime">Java runtime</string>
+     <string name="arc_capes_desc">Enablez capez from cosmetica (previously arc). For more informashun pleez visit https://cosmetica.cc. Requirez optifine.</string>
+     <string name="notif_channel_name">Geneal</string>
+-    <string name="lazy_service_default_title">CS Launcher background police</string>
++    <string name="lazy_service_default_title">Ira Launcher background police</string>
+     <string name="use_global_default">(Use Base Normal)</string>
+     <string name="progresslayout_tasks_in_progress">%d taskz in progress</string>
+     <string name="notification_terminate">Get rid of it</string>
+diff --git a/app_pojavlauncher/src/main/res/values-lt/strings.xml b/app_pojavlauncher/src/main/res/values-lt/strings.xml
+index 71907ea..8f1ee85 100644
+--- a/app_pojavlauncher/src/main/res/values-lt/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-lt/strings.xml
+@@ -12,7 +12,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Pasirinkite modifikacijų įdiegimui</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher netikėtai išsijungė arba užlužo</string>
++    <string name="error_fatal">Ira Launcher netikėtai išsijungė arba užlužo</string>
+     <string name="error_no_version">Nėra versijos!</string>
+     <string name="error_show_more">Rodyti daugiau</string>
+     <string name="error_show_less">Rodyti mažiau</string>
+@@ -162,7 +162,7 @@
+     <string name="arc_capes_title">\"Cosmetica\" apvalkalai</string>
+     <string name="arc_capes_desc">Įjungia apvalkalus iš \"Cosmetica\" (anksčiau \"Arc\"). Daugiau informacijos rasite https://cosmetica.cc. Reikalingas OptiFine.</string>
+     <string name="notif_channel_name">Pagrindinis</string>
+-    <string name="lazy_service_default_title">CS Launcher foninis servisas</string>
++    <string name="lazy_service_default_title">Ira Launcher foninis servisas</string>
+     <string name="notification_terminate">Nutraukti</string>
+     <string name="notification_game_runs">Žaidimas bėga!</string>
+     <string name="folder_dialog_create">Sukurti</string>
+diff --git a/app_pojavlauncher/src/main/res/values-ms/strings.xml b/app_pojavlauncher/src/main/res/values-ms/strings.xml
+index 8c26d35..2edcddf 100644
+--- a/app_pojavlauncher/src/main/res/values-ms/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ms/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Pilih sebuah pemasang mod</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher telah ranap tanpa diduga</string>
++    <string name="error_fatal">Ira Launcher telah ranap tanpa diduga</string>
+     <string name="error_no_version">Tiada versi!</string>
+     <string name="error_show_more">Tunjuk lebih banyak</string>
+     <string name="error_show_less">Tunjuk lebih sedikit</string>
+@@ -210,7 +210,7 @@
+     <string name="arc_capes_title">Mantel Cosmetica</string>
+     <string name="arc_capes_desc">Mendayakan mantel daripada Cosmetica (sebelum ini Arc). Untuk maklumat lanjut sila layari https://cosmetica.cc. Memerlukan OptiFine.</string>
+     <string name="notif_channel_name">Umum</string>
+-    <string name="lazy_service_default_title">Perkhidmatan Latar Depan CS Launcher</string>
++    <string name="lazy_service_default_title">Perkhidmatan Latar Depan Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">Dipasang</string>
+     <string name="use_global_default">(Gunakan lalai global)</string>
+     <string name="default_control">Peta kawalan lalai</string>
+@@ -408,7 +408,7 @@
+     <string name="mg_renderer_summary_computeShaderext">Boleh membantu dengan gangguan dengan pek pembayang. Nyahdayakan jika tidak diperlukan, boleh menyebabkan ranap.</string>
+     <string name="mg_renderer_title_multidrawCompute">Gunakan Emulasi Compute Multidraw</string>
+     <string name="mg_renderer_summary_multidrawCompute">Menggunakan pembayang compute untuk emulasi multidraw</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Hanya versi 1.3.1 Vanila dan ke atas disokong pada akaun demo</string>
+     <string name="demo_unsupported">Profil Demo tidak disokong</string>
+     <string name="change_account">Sila tukar akaun untuk menggunakan fungsi ini</string>
+diff --git a/app_pojavlauncher/src/main/res/values-nl/strings.xml b/app_pojavlauncher/src/main/res/values-nl/strings.xml
+index 4065a30..42dd678 100644
+--- a/app_pojavlauncher/src/main/res/values-nl/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-nl/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Selecteer een mod installatie</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher is onverwacht gecrasht</string>
++    <string name="error_fatal">Ira Launcher is onverwacht gecrasht</string>
+     <string name="error_no_version">Geen versie!</string>
+     <string name="error_show_more">Meer weergeven</string>
+     <string name="error_show_less">Minder weergeven</string>
+@@ -158,7 +158,7 @@
+     <string name="global_delete">Verwijder</string>
+     <string name="arc_capes_desc">Schakelt capes van Cosmetica in (voorheen Arc). Voor meer informatie ga naar https://cosmetica.cc. Vereist OptiFine.</string>
+     <string name="notif_channel_name">Algemeen</string>
+-    <string name="lazy_service_default_title">CS Launcher voorgrond Service</string>
++    <string name="lazy_service_default_title">Ira Launcher voorgrond Service</string>
+     <string name="use_global_default">(Gebruik globale standaardwaarde)</string>
+     <string name="default_control">Standaard controlmap</string>
+     <string name="progresslayout_tasks_in_progress">%d taken in uitvoering</string>
+diff --git a/app_pojavlauncher/src/main/res/values-no/strings.xml b/app_pojavlauncher/src/main/res/values-no/strings.xml
+index 6a88106..dfeb2d9 100644
+--- a/app_pojavlauncher/src/main/res/values-no/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-no/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Velg en mod installasjonprogram</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher har uventet krasjet</string>
++    <string name="error_fatal">Ira Launcher har uventet krasjet</string>
+     <string name="error_no_version">Ingen versjon!</string>
+     <string name="error_show_more">Vis mer</string>
+     <string name="error_show_less">Vis mindre</string>
+diff --git a/app_pojavlauncher/src/main/res/values-pl/strings.xml b/app_pojavlauncher/src/main/res/values-pl/strings.xml
+index baa02cb..c5c2914 100644
+--- a/app_pojavlauncher/src/main/res/values-pl/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-pl/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Wybierz instalator modyfikacji</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher uległ nieoczekiwanej awarii</string>
++    <string name="error_fatal">Ira Launcher uległ nieoczekiwanej awarii</string>
+     <string name="error_no_version">Brak wersji!</string>
+     <string name="error_show_more">Pokaż więcej</string>
+     <string name="error_show_less">Pokaż mniej</string>
+@@ -212,7 +212,7 @@
+     <string name="arc_capes_title">Peleryny Cosmetica</string>
+     <string name="arc_capes_desc">Włącza peleryny z Cosmetica (wcześniej Arc). Więcej informacji znajdziesz na stronie https://cosmetica.cc. Wymaga OptiFine.</string>
+     <string name="notif_channel_name">Ogólne</string>
+-    <string name="lazy_service_default_title">Usługa CS Launcher Foreground</string>
++    <string name="lazy_service_default_title">Usługa Ira Launcher Foreground</string>
+     <string name="mcl_setting_veroption_installed">Zainstalowane</string>
+     <string name="use_global_default">(Użyj ustawień globalnych)</string>
+     <string name="default_control">Domyślne sterowanie</string>
+@@ -410,7 +410,7 @@
+     <string name="mg_renderer_summary_computeShaderext">Może pomóc w przypadku problemów z shaderpackami. Jeśli nie jest potrzebne, wyłącz je, ponieważ może powodować awarie.</string>
+     <string name="mg_renderer_title_multidrawCompute">Użyj emulacji obliczeniowej Multidraw</string>
+     <string name="mg_renderer_summary_multidrawCompute">Wykorzystuje shadery obliczeniowe do emulacji Multidraw</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Na kontach demonstracyjnych obsługiwane są wyłącznie wersje Vanilla 1.3.1 i nowsze</string>
+     <string name="demo_unsupported">Profil demonstracyjny nie jest obsługiwany</string>
+     <string name="change_account">Aby skorzystać z tej funkcji, zmień konto</string>
+diff --git a/app_pojavlauncher/src/main/res/values-pt-rBR/strings.xml b/app_pojavlauncher/src/main/res/values-pt-rBR/strings.xml
+index 455805b..2bf5fdd 100644
+--- a/app_pojavlauncher/src/main/res/values-pt-rBR/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-pt-rBR/strings.xml
+@@ -13,7 +13,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Selecione um instalador de mod</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">O CS Launcher parou de funcionar inesperadamente</string>
++    <string name="error_fatal">O Ira Launcher parou de funcionar inesperadamente</string>
+     <string name="error_no_version">Nenhuma versão!</string>
+     <string name="error_show_more">Mostrar mais</string>
+     <string name="error_show_less">Mostrar menos</string>
+diff --git a/app_pojavlauncher/src/main/res/values-pt/strings.xml b/app_pojavlauncher/src/main/res/values-pt/strings.xml
+index c4bab1f..70aa2fd 100644
+--- a/app_pojavlauncher/src/main/res/values-pt/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-pt/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Seleciona um Instalador de mods</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">O CS Launcher falhou inesperadamente</string>
++    <string name="error_fatal">O Ira Launcher falhou inesperadamente</string>
+     <string name="error_no_version">Não existem versões!</string>
+     <string name="error_show_more">Mostrar mais</string>
+     <string name="error_show_less">Mostrar menos</string>
+diff --git a/app_pojavlauncher/src/main/res/values-ro/strings.xml b/app_pojavlauncher/src/main/res/values-ro/strings.xml
+index c3b95cc..66cb700 100644
+--- a/app_pojavlauncher/src/main/res/values-ro/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ro/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Selectează un instalator de mod</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher s-a oprit neașteptat</string>
++    <string name="error_fatal">Ira Launcher s-a oprit neașteptat</string>
+     <string name="error_no_version">Fără versiune!</string>
+     <string name="error_show_more">Arată mai mult</string>
+     <string name="error_show_less">Arată mai puțin</string>
+@@ -134,7 +134,7 @@
+     <string name="pedit_renderer">Randator</string>
+     <string name="arc_capes_title">Pelerine Cosmetica</string>
+     <string name="arc_capes_desc">Activează pelerinele de la Cosmetica (anterior Arc). Pentru mai multe informații, vizitează https://cosmetica.cc. Necesită OptiFine.</string>
+-    <string name="lazy_service_default_title">Serviciu CS Launcher prim-plan</string>
++    <string name="lazy_service_default_title">Serviciu Ira Launcher prim-plan</string>
+     <string name="mcl_setting_veroption_installed">Instalat</string>
+     <string name="use_global_default">(Utilizare implicită globală)</string>
+     <string name="progresslayout_tasks_in_progress">%d sarcini în curs</string>
+diff --git a/app_pojavlauncher/src/main/res/values-rpr/strings.xml b/app_pojavlauncher/src/main/res/values-rpr/strings.xml
+index 758fc46..b20bc6f 100644
+--- a/app_pojavlauncher/src/main/res/values-rpr/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-rpr/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Выберите установщикъ модификаціи</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher былъ остановленъ въ результатѣ курьёза</string>
++    <string name="error_fatal">Ira Launcher былъ остановленъ въ результатѣ курьёза</string>
+     <string name="error_no_version">Нѣтъ версій!</string>
+     <string name="error_show_more">Развернуть</string>
+     <string name="error_show_less">Свернуть</string>
+diff --git a/app_pojavlauncher/src/main/res/values-ru/strings.xml b/app_pojavlauncher/src/main/res/values-ru/strings.xml
+index b9cbe50..eed4751 100644
+--- a/app_pojavlauncher/src/main/res/values-ru/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ru/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Выберите установщик мода</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher был остановлен в результате сбоя</string>
++    <string name="error_fatal">Ira Launcher был остановлен в результате сбоя</string>
+     <string name="error_no_version">Нет версий!</string>
+     <string name="error_show_more">Развернуть</string>
+     <string name="error_show_less">Свернуть</string>
+@@ -207,7 +207,7 @@
+     <string name="arc_capes_title">Плащи Cosmetica</string>
+     <string name="arc_capes_desc">Включает плащи от Cosmetica (ранее Arc). Для получения дополнительной информации посетите https://cosmetica.cc. Требуется OptiFine.</string>
+     <string name="notif_channel_name">Общее</string>
+-    <string name="lazy_service_default_title">Активная служба CS Launcher</string>
++    <string name="lazy_service_default_title">Активная служба Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">Установлено</string>
+     <string name="use_global_default">(Как везде)</string>
+     <string name="default_control">Раскладка управления</string>
+@@ -405,7 +405,7 @@
+     <string name="mg_renderer_summary_computeShaderext">Может помочь при сбоях набора шейдеров. Отключите, если не требуется, может привести к сбоям.</string>
+     <string name="mg_renderer_title_multidrawCompute">Использовать вычислительную эмуляцию MultiDraw</string>
+     <string name="mg_renderer_summary_multidrawCompute">Использует вычислительные шейдеры для эмуляции MultiDraw</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Только ванильные версии от 1.3.1 поддерживается для демонстрационных учётных записей</string>
+     <string name="demo_unsupported">Демо-профиль не поддерживается</string>
+     <string name="change_account">Пожалуйста, измените учётную запись для использования этой функции</string>
+diff --git a/app_pojavlauncher/src/main/res/values-sk-rSK/strings.xml b/app_pojavlauncher/src/main/res/values-sk-rSK/strings.xml
+index 1eb2c6d..7bfab5e 100644
+--- a/app_pojavlauncher/src/main/res/values-sk-rSK/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-sk-rSK/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Vybrať installer módu</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher neočakávane spadol</string>
++    <string name="error_fatal">Ira Launcher neočakávane spadol</string>
+     <string name="error_no_version">Žiadne verzie!</string>
+     <string name="error_show_more">Zobraziť viac</string>
+     <string name="error_show_less">Zobraziť menej</string>
+diff --git a/app_pojavlauncher/src/main/res/values-sv/strings.xml b/app_pojavlauncher/src/main/res/values-sv/strings.xml
+index 022a2b9..4b47dfc 100644
+--- a/app_pojavlauncher/src/main/res/values-sv/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-sv/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Välj ett mod installationsprogram</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher har oväntat kraschat</string>
++    <string name="error_fatal">Ira Launcher har oväntat kraschat</string>
+     <string name="error_no_version">Ingen version!</string>
+     <string name="error_show_more">Visa mer</string>
+     <string name="error_show_less">Visa mindre</string>
+diff --git a/app_pojavlauncher/src/main/res/values-th/strings.xml b/app_pojavlauncher/src/main/res/values-th/strings.xml
+index d98674e..7ac4a09 100644
+--- a/app_pojavlauncher/src/main/res/values-th/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-th/strings.xml
+@@ -11,7 +11,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">เลือกตัวติดตั้งม็อด</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher ได้ขัดข้องโดยไม่คาดคิด</string>
++    <string name="error_fatal">Ira Launcher ได้ขัดข้องโดยไม่คาดคิด</string>
+     <string name="error_no_version">ไม่มีเวอร์ชัน!</string>
+     <string name="error_show_more">แสดงเพิ่มเติม</string>
+     <string name="error_show_less">แสดงน้อยลง</string>
+diff --git a/app_pojavlauncher/src/main/res/values-tr/strings.xml b/app_pojavlauncher/src/main/res/values-tr/strings.xml
+index 1567a58..0c30e91 100644
+--- a/app_pojavlauncher/src/main/res/values-tr/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-tr/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Bir mod yükleyicisi seç</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher beklenmedik bir sebepten dolayı çöktü</string>
++    <string name="error_fatal">Ira Launcher beklenmedik bir sebepten dolayı çöktü</string>
+     <string name="error_no_version">Sürüm yok!</string>
+     <string name="error_show_more">Daha fazla göster</string>
+     <string name="error_show_less">Daha az göster</string>
+@@ -210,7 +210,7 @@
+     <string name="arc_capes_title">Cosmetica Pelerinleri</string>
+     <string name="arc_capes_desc">Cosmetica\'nın (eskiden Arc olarak biliniyordu) Pelerinlerini etkinleştirir. Daha fazla bilgi için lütfen https://cosmetica.cc\'u ziyaret edin. OptiFine gerektirir.</string>
+     <string name="notif_channel_name">Genel</string>
+-    <string name="lazy_service_default_title">CS Launcher Önplan Hizmeti</string>
++    <string name="lazy_service_default_title">Ira Launcher Önplan Hizmeti</string>
+     <string name="mcl_setting_veroption_installed">Kuruldu</string>
+     <string name="use_global_default">(Genel varsayılanı kullan)</string>
+     <string name="default_control">Varsayılan kontroller</string>
+@@ -408,7 +408,7 @@
+     <string name="mg_renderer_summary_computeShaderext">Shader paketi bozulmalarına yardımcı olabilir. Ihtiyaç yoksa devre dışı bırakın, çökmelere sebep olabilir.</string>
+     <string name="mg_renderer_title_multidrawCompute">Hesaplama ile Çoklu Çizim Taklidi Kullan</string>
+     <string name="mg_renderer_summary_multidrawCompute">Çoklu çizim emülasyonu için hesaplama shader’larını kullanır</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Sadece Vanilla 1.3.1 ve üzeri sürümler deneme hesaplarında desteklenmektedir</string>
+     <string name="demo_unsupported">Deneme Profili desteklenmemektedir</string>
+     <string name="change_account">Lütfen hesapları değiştirmek için bu fonksiyonu kullanınız</string>
+diff --git a/app_pojavlauncher/src/main/res/values-tt/strings.xml b/app_pojavlauncher/src/main/res/values-tt/strings.xml
+index 0f2e8c7..68a4eaa 100644
+--- a/app_pojavlauncher/src/main/res/values-tt/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-tt/strings.xml
+@@ -12,7 +12,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Мод утырткычын сайлагыз</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher сафтан көтелмичә чыкты</string>
++    <string name="error_fatal">Ira Launcher сафтан көтелмичә чыкты</string>
+     <string name="error_no_version">Версия юк!</string>
+     <string name="error_show_more">Күбрәк күрсәтү</string>
+     <string name="error_show_less">Әзрәк күрсәтү</string>
+diff --git a/app_pojavlauncher/src/main/res/values-uk/strings.xml b/app_pojavlauncher/src/main/res/values-uk/strings.xml
+index c4005c4..0e66556 100644
+--- a/app_pojavlauncher/src/main/res/values-uk/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-uk/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Вибрати встановлювач мода</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher був зупинений у результаті збою</string>
++    <string name="error_fatal">Ira Launcher був зупинений у результаті збою</string>
+     <string name="error_no_version">Немає версії!</string>
+     <string name="error_show_more">Розвернути</string>
+     <string name="error_show_less">Звернути</string>
+@@ -212,7 +212,7 @@
+     <string name="arc_capes_title">Плащі Cosmetica</string>
+     <string name="arc_capes_desc">Умикає плащі від Cosmetica (раніше Arc). Для більш детальної інформації, будь ласка, відвідайте https://cosmetica.cc. Потребує OptiFine.</string>
+     <string name="notif_channel_name">Загальне</string>
+-    <string name="lazy_service_default_title">Служба CS Launcher</string>
++    <string name="lazy_service_default_title">Служба Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">Установлено</string>
+     <string name="use_global_default">(Використовувати усталено)</string>
+     <string name="default_control">Усталене керування</string>
+@@ -410,7 +410,7 @@
+     <string name="mg_renderer_summary_computeShaderext">Може допомогти у вирішенні збоїв у пакеті шейдерів. Вимкніть, якщо не потрібно, це може призвести до збоїв.</string>
+     <string name="mg_renderer_title_multidrawCompute">Викор. емуляцію обчислення Multidraw</string>
+     <string name="mg_renderer_summary_multidrawCompute">Використовує обчислювальні шейдери для емуляції Multidraw</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Лише усталена версія 1.3.1 і вище підтримуються демо обліковим записом</string>
+     <string name="demo_unsupported">Демопрофіль не підтримується</string>
+     <string name="change_account">Будь ласка, змініть обліковий запис для використання функції</string>
+diff --git a/app_pojavlauncher/src/main/res/values-vi/strings.xml b/app_pojavlauncher/src/main/res/values-vi/strings.xml
+index f65756d..6ee4326 100644
+--- a/app_pojavlauncher/src/main/res/values-vi/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-vi/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">Chọn một trình cài đặt mod</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher đã bị thoát đột ngột</string>
++    <string name="error_fatal">Ira Launcher đã bị thoát đột ngột</string>
+     <string name="error_no_version">Không có phiên bản nào!</string>
+     <string name="error_show_more">Hiện thêm</string>
+     <string name="error_show_less">Thu gọn</string>
+@@ -210,7 +210,7 @@
+     <string name="arc_capes_title">Áo choàng Cosmetica</string>
+     <string name="arc_capes_desc">Sử dụng áo choàng từ Cosmetica (trước đây gọi là Arc). Để biết thêm thông tin, hãy truy cập https://cosmetica.cc. Yêu cầu sử dụng OptiFine.</string>
+     <string name="notif_channel_name">Chung</string>
+-    <string name="lazy_service_default_title">Dịch vụ tiền cảnh CS Launcher</string>
++    <string name="lazy_service_default_title">Dịch vụ tiền cảnh Ira Launcher</string>
+     <string name="mcl_setting_veroption_installed">Đã cài đặt</string>
+     <string name="use_global_default">(Sử dụng mặc định chung)</string>
+     <string name="default_control">Bố cục điều khiển mặc định</string>
+@@ -408,7 +408,7 @@
+     <string name="mg_renderer_summary_computeShaderext">Có thể giúp giảm hiện tượng lỗi trên các gói shader. Tính năng cũng có thể gây thoát đột ngột, hãy tắt nếu không cần thiết.</string>
+     <string name="mg_renderer_title_multidrawCompute">Mô phỏng tính toán Multidraw</string>
+     <string name="mg_renderer_summary_multidrawCompute">Dùng shader tính toán để mô phỏng Multidraw</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">Tài khoản chơi thử chỉ hỗ trợ chạy phiên bản từ 1.3.1 trở lên</string>
+     <string name="demo_unsupported">Không hỗ trợ chế độ chơi thử</string>
+     <string name="change_account">Vui lòng thay đổi tài khoản để sử dụng chức năng này</string>
+diff --git a/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml b/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml
+index 3a4c92c..e960c9f 100644
+--- a/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">选择模组安装器</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher 意外崩溃</string>
++    <string name="error_fatal">Ira Launcher 意外崩溃</string>
+     <string name="error_no_version">无可用版本！</string>
+     <string name="error_show_more">显示详情</string>
+     <string name="error_show_less">隐藏详情</string>
+@@ -213,7 +213,7 @@
+     <string name="arc_capes_title">Cosmetica 披风</string>
+     <string name="arc_capes_desc">启用来自 Cosmetica（原 Arc）的披风。欲了解更多信息，请访问 https://cosmetica.cc。需要 OptiFine。</string>
+     <string name="notif_channel_name">通用</string>
+-    <string name="lazy_service_default_title">CS Launcher 前台服务</string>
++    <string name="lazy_service_default_title">Ira Launcher 前台服务</string>
+     <string name="mcl_setting_veroption_installed">已安装</string>
+     <string name="use_global_default">（使用全局默认设置）</string>
+     <string name="default_control">默认控制键布局</string>
+@@ -417,7 +417,7 @@
+     <string name="preference_touchcontroller_vibrate_length_description">设置使用 TouchController 时的震动长度。</string>
+     <string name="mg_renderer_title_multidrawCompute">使用计算多重绘制模拟</string>
+     <string name="mg_renderer_summary_multidrawCompute">使用计算着色器进行多重绘制模拟</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">试玩账户仅支持原版 1.3.1 及以上版本</string>
+     <string name="demo_unsupported">不支持试玩玩家档案</string>
+     <string name="change_account">请更换账户以使用此功能</string>
+diff --git a/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml b/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml
+index 29232da..bcff4c9 100644
+--- a/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">CS LAUNCHER v2</string>
++    <string name="app_name">Ira Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+@@ -14,7 +14,7 @@
+     <!-- AlertDialog title -->
+     <string name="alerttitle_installmod">選擇模組安裝器</string>
+     <!-- Error messages -->
+-    <string name="error_fatal">CS Launcher 意外崩潰</string>
++    <string name="error_fatal">Ira Launcher 意外崩潰</string>
+     <string name="error_no_version">無可用版本！</string>
+     <string name="error_show_more">顯示詳情</string>
+     <string name="error_show_less">隱藏詳情</string>
+@@ -210,7 +210,7 @@
+     <string name="arc_capes_title">Cosmetica 披風</string>
+     <string name="arc_capes_desc">啟用來自 Cosmetica（原 Arc）的披風。欲瞭解更多資訊，請訪問 https://cosmetica.cc。需要 OptiFine。</string>
+     <string name="notif_channel_name">一般</string>
+-    <string name="lazy_service_default_title">CS Launcher 前臺服務</string>
++    <string name="lazy_service_default_title">Ira Launcher 前臺服務</string>
+     <string name="mcl_setting_veroption_installed">已安裝</string>
+     <string name="use_global_default">（使用全域預設設定）</string>
+     <string name="default_control">預設控制鍵位</string>
+@@ -409,7 +409,7 @@
+     <string name="mg_renderer_summary_computeShaderext">可能有助於解決光影渲染問題。不需要時請禁用，否則可能會導致崩潰。</string>
+     <string name="mg_renderer_title_multidrawCompute">使用計算多重繪制模擬</string>
+     <string name="mg_renderer_summary_multidrawCompute">使用計算著色器進行多重繪制模擬</string>
+-    <string name="app_short_name">CS LAUNCHER v2</string>
++    <string name="app_short_name">Ira Launcher</string>
+     <string name="demo_versions_supported">試玩帳號僅支持原版 1.3.1 及以上版本</string>
+     <string name="demo_unsupported">不支持試玩玩家檔案</string>
+     <string name="change_account">請更換帳號以使用此功能</string>
+diff --git a/app_pojavlauncher/src/main/res/values/colors.xml b/app_pojavlauncher/src/main/res/values/colors.xml
+index 187421b..bd8e66c 100644
+--- a/app_pojavlauncher/src/main/res/values/colors.xml
++++ b/app_pojavlauncher/src/main/res/values/colors.xml
+@@ -2,20 +2,20 @@
+ <resources>
+ 
+     <!-- Control Buttons -->
+-    <color name="control_button_color">#3339FF14</color>
+-    <color name="control_button_pressed_color">#6639FF14</color>
++    <color name="control_button_color">#33FF5FA2</color>
++    <color name="control_button_pressed_color">#66FF5FA2</color>
+ 
+     <!-- Main Button -->
+-    <color name="minebutton_color">#39FF14</color>
+-    <color name="cu_bg_app">#0D1410</color>
+-    <color name="cu_bg_status_bar">#0A110D</color>
+-    <color name="cu_bg_bottom_bar">#0A110D</color>
+-    <color name="cu_divider">#1A39FF14</color>
++    <color name="minebutton_color">#FF5FA2</color>
++    <color name="cu_bg_app">#140F24</color>
++    <color name="cu_bg_status_bar">#100B1E</color>
++    <color name="cu_bg_bottom_bar">#100B1E</color>
++    <color name="cu_divider">#1AFF5FA2</color>
+ 
+     <!-- BACKGROUND SYSTEM (DARK THEME) -->
+     <!-- Dark layered surfaces -->
+ 
+-    <color name="background_app">#121212</color>
++    <color name="background_app">#120E1F</color>
+     <color name="background_overlay">#464646</color>      
+     <color name="background_surface">#464646</color>      
+     <color name="divider">#464646</color>                
+@@ -73,31 +73,31 @@
+ 
+     <!-- ── CS Launcher v2 Colors (Dark Gaming Theme) ── -->
+     <!-- Base backgrounds -->
+-    <color name="bg_primary">#121212</color>
+-    <color name="bg_launcher_dark">#121212</color>
+-    <color name="bg_sidebar">#121212</color>
+-    <color name="bg_header">#1E1E1E</color>
+-    <color name="bg_bottom_bar">#222222</color>
+-    <color name="bg_card">#1C1C1C</color>
+-    <color name="bg_card_dark">#2C2C2C</color>
+-    <color name="bg_elevated">#242424</color>
++    <color name="bg_primary">#120E1F</color>
++    <color name="bg_launcher_dark">#120E1F</color>
++    <color name="bg_sidebar">#120E1F</color>
++    <color name="bg_header">#1D1730</color>
++    <color name="bg_bottom_bar">#1D1730</color>
++    <color name="bg_card">#1A1530</color>
++    <color name="bg_card_dark">#2B2345</color>
++    <color name="bg_elevated">#231C3B</color>
+     <color name="bg_client_features">#1A0A2E</color>
+     <color name="bg_client_features_card">#2D1B4E</color>
+ 
+     <!-- Accent colors (Neon Green + Purple) -->
+-    <color name="accent_primary">#39FF14</color>
+-    <color name="accent_light">#00FF88</color>
++    <color name="accent_primary">#FF5FA2</color>
++    <color name="accent_light">#FF8CC0</color>
+     <color name="accent_purple">#9B59E8</color>
+     <color name="accent_purple_client">#9B59B6</color>
+     <color name="accent_purple_deep">#7B2FBE</color>
+     <color name="accent_bg_subtle">#1A1C2C</color>
+-    <color name="accent_border">#39FF14</color>
++    <color name="accent_border">#FF5FA2</color>
+ 
+     <!-- Legacy/Alias colors (kept for back-compat) -->
+-    <color name="accent_green">#39FF14</color>
+-    <color name="accent_green_light">#00FF88</color>
++    <color name="accent_green">#FF5FA2</color>
++    <color name="accent_green_light">#FF8CC0</color>
+     <color name="accent_green_bg">#1A1C2C</color>
+-    <color name="accent_green_border">#39FF14</color>
++    <color name="accent_green_border">#FF5FA2</color>
+ 
+     <!-- Text -->
+     <color name="text_primary_white">#FFFFFF</color>
+@@ -109,22 +109,22 @@
+ 
+     <!-- Dividers / Borders -->
+     <color name="border_default">#2A2A2A</color>
+-    <color name="border_hover">#39FF14</color>
++    <color name="border_hover">#FF5FA2</color>
+     <color name="divider_color">#333333</color>
+ 
+     <!-- PLAY button -->
+-    <color name="play_btn_bg">#39FF14</color>
++    <color name="play_btn_bg">#FF5FA2</color>
+     <color name="play_btn_text">#0D0D0D</color>
+ 
+     <!-- Settings UI Colors -->
+     <color name="settings_bg">#000000</color>
+-    <color name="card_bg">#0D1410</color>
+-    <color name="card_bg_pressed">#162018</color>
+-    <color name="neon_green">#39FF14</color>
+-    <color name="neon_green_dim">#3F39FF14</color>
+-    <color name="stroke_neon">#3339FF14</color>
++    <color name="card_bg">#140F24</color>
++    <color name="card_bg_pressed">#221A38</color>
++    <color name="neon_green">#FF5FA2</color>
++    <color name="neon_green_dim">#3FFF5FA2</color>
++    <color name="stroke_neon">#33FF5FA2</color>
+     <color name="like_active">#FF4444</color>
+     <color name="installed_color">#22C55E</color>
+ 
+-    <color name="bg_nav_item_active">#AA39FF14</color>
++    <color name="bg_nav_item_active">#AAFF5FA2</color>
+ </resources>
+\ No newline at end of file
+diff --git a/app_pojavlauncher/src/main/res/values/strings.xml b/app_pojavlauncher/src/main/res/values/strings.xml
+index 1c60cce..d6a4173 100644
+--- a/app_pojavlauncher/src/main/res/values/strings.xml
++++ b/app_pojavlauncher/src/main/res/values/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name" translatable="false">CS LAUNCHER V2</string>
++    <string name="app_name" translatable="false">Ira Launcher</string>
+ 
+     <!-- Action bar part -->
+ 
+@@ -21,7 +21,7 @@
+     <string name="alerttitle_installmod">Select a mod installer</string>
+ 
+     <!-- Error messages -->
+-    <string name="error_fatal">CS LAUNCHER V2 has unexpectedly crashed</string>
++    <string name="error_fatal">Ira Launcher has unexpectedly crashed</string>
+     <string name="error_no_version">No version!</string>
+     <string name="error_show_more">Show more</string>
+     <string name="error_show_less">Show less</string>
+@@ -251,7 +251,7 @@
+     <string name="color_default_hex" translatable="false">FFFF0000</string>
+     <string name="notif_channel_name">General</string>
+     <string name="notif_channel_id" translatable="false">channel_id</string>
+-    <string name="lazy_service_default_title">CS Launcher Foreground Service</string>
++    <string name="lazy_service_default_title">Ira Launcher Foreground Service</string>
+     <string name="mcl_setting_veroption_installed">Installed</string>
+     <string name="use_global_default">(Use global default)</string>
+     <string name="default_control">Default controlmap</string>
+@@ -510,7 +510,7 @@
+     <string name="mg_renderer_summary_computeShaderext">May help with shaderpack glitches. Disable if not needed, can cause crashes.</string>
+     <string name="mg_renderer_title_multidrawCompute">Use Compute Multidraw Emulation</string>
+     <string name="mg_renderer_summary_multidrawCompute">Uses compute shaders for multidraw emulation</string>
+-    <string name="app_short_name" translatable="false">CS LAUNCHER v2</string>
++    <string name="app_short_name" translatable="false">Ira Launcher</string>
+     <string name="demo_versions_supported">Only Vanilla 1.3.1 and above are supported on demo accounts</string>
+     <string name="demo_unsupported">Demo Profile not supported</string>
+     <string name="change_account">Please change accounts to use this function</string>
+@@ -563,7 +563,7 @@
+     <string name="mod_deps_install_without">Install without deps</string>
+ 
+     <!-- Launcher Landscape Layout Strings -->
+-    <string name="cs_launcher_title">CS LAUNCHER v2</string>
++    <string name="cs_launcher_title">Ira Launcher</string>
+     <string name="cs_launcher_subtitle">YOUR MINECRAFT. YOUR WAY.</string>
+     <string name="cs_welcome_back_label">· WELCOME BACK,</string>
+     <string name="cs_welcome_username">STEVE</string>
+diff --git a/app_pojavlauncher/src/main/res/values/styles.xml b/app_pojavlauncher/src/main/res/values/styles.xml
+index 9dd75a0..be01e39 100644
+--- a/app_pojavlauncher/src/main/res/values/styles.xml
++++ b/app_pojavlauncher/src/main/res/values/styles.xml
+@@ -6,51 +6,51 @@
+         <item name="windowNoTitle">true</item>
+         <item name="windowActionBar">false</item>
+         <item name="android:windowContentOverlay">@null</item>
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
+         <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
+         <item name="android:textSize">@dimen/_12ssp</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/minebutton_color</item>
+         <item name="colorTextPrimary">@color/primary_text</item>
+         <item name="colorTextSecondary">@color/secondary_text</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
+-        <item name="colorAccent">#39FF14</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
++        <item name="colorAccent">#FF5FA2</item>
+         <item name="colorOnSurface">@color/primary_text</item>
+         <item name="colorOnSurfaceVariant">@color/secondary_text</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.Gradient">
+         <item name="bgMainDrawable">@drawable/bg_gradient_default</item>
+         <item name="android:windowBackground">@drawable/bg_gradient_default</item>
+         <item name="colorBgBottomBar">@color/cu_bg_bottom_bar</item>
+         <item name="colorBgStatusBar">@color/cu_bg_status_bar</item>
+-        <item name="colorAccent">#39FF14</item>
++        <item name="colorAccent">#FF5FA2</item>
+     </style>
+ 
+     <!-- ── Midnight Blue ────────────────────────────────────── -->
+     <style name="AppTheme.MidnightBlue">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/mb_accent</item>
+         <item name="colorTextPrimary">@color/mb_text_primary</item>
+         <item name="colorTextSecondary">@color/mb_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#1E90FF</item>
+         <item name="colorOnSurface">@color/mb_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/mb_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.MidnightBlue.Gradient">
+         <item name="android:statusBarColor">@color/mb_bg_status_bar</item>
+@@ -64,22 +64,22 @@
+ 
+     <!-- ── Forest Green ─────────────────────────────────────── -->
+     <style name="AppTheme.ForestGreen">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/fg_accent</item>
+         <item name="colorTextPrimary">@color/fg_text_primary</item>
+         <item name="colorTextSecondary">@color/fg_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#4CAF50</item>
+         <item name="colorOnSurface">@color/fg_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/fg_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.ForestGreen.Gradient">
+         <item name="android:statusBarColor">@color/fg_bg_status_bar</item>
+@@ -93,22 +93,22 @@
+ 
+     <!-- ── Crimson ───────────────────────────────────────────── -->
+     <style name="AppTheme.Crimson">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/cr_accent</item>
+         <item name="colorTextPrimary">@color/cr_text_primary</item>
+         <item name="colorTextSecondary">@color/cr_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#E53935</item>
+         <item name="colorOnSurface">@color/cr_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/cr_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.Crimson.Gradient">
+         <item name="android:statusBarColor">@color/cr_bg_status_bar</item>
+@@ -122,22 +122,22 @@
+ 
+     <!-- ── Amethyst ──────────────────────────────────────────── -->
+     <style name="AppTheme.Amethyst">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/am_accent</item>
+         <item name="colorTextPrimary">@color/am_text_primary</item>
+         <item name="colorTextSecondary">@color/am_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#9C27B0</item>
+         <item name="colorOnSurface">@color/am_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/am_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+     <style name="AppTheme.Amethyst.Gradient">
+         <item name="android:statusBarColor">@color/am_bg_status_bar</item>
+@@ -151,17 +151,17 @@
+ 
+     <!-- ── Arctic ───────────────────────────────────────────── -->
+     <style name="AppTheme.Arctic">
+-        <item name="android:statusBarColor">#121212</item>
+-        <item name="android:navigationBarColor">#121212</item>
+-        <item name="colorBgApp">#121212</item>
+-        <item name="colorBgBottomBar">#121212</item>
+-        <item name="colorBgStatusBar">#121212</item>
++        <item name="android:statusBarColor">#120E1F</item>
++        <item name="android:navigationBarColor">#120E1F</item>
++        <item name="colorBgApp">#120E1F</item>
++        <item name="colorBgBottomBar">#120E1F</item>
++        <item name="colorBgStatusBar">#120E1F</item>
+         <item name="colorDivider">#464646</item>
+         <item name="themeAccent">@color/ar_accent</item>
+         <item name="colorTextPrimary">@color/ar_text_primary</item>
+         <item name="colorTextSecondary">@color/ar_text_secondary</item>
+-        <item name="bgMainDrawable">#121212</item>
+-        <item name="android:windowBackground">#121212</item>
++        <item name="bgMainDrawable">#120E1F</item>
++        <item name="android:windowBackground">#120E1F</item>
+         <item name="colorAccent">#00BCD4</item>
+     </style>
+     <style name="AppTheme.Arctic.Gradient">
+@@ -174,8 +174,8 @@
+         <item name="colorAccent">#00BCD4</item>
+         <item name="colorOnSurface">@color/ar_text_primary</item>
+         <item name="colorOnSurfaceVariant">@color/ar_text_secondary</item>
+-        <item name="colorSurface">#121212</item>
+-        <item name="colorSurfaceVariant">#1E1E1E</item>
++        <item name="colorSurface">#120E1F</item>
++        <item name="colorSurfaceVariant">#1D1730</item>
+     </style>
+ 
+     <style name="LauncherFragment_Divider">
